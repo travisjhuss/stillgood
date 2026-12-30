@@ -17,6 +17,7 @@ A vintage-only resale marketplace with themed seller stores. A portfolio project
 - Make small commits, and explain any new library before adding it.
 - Before finishing, run lint, type check and tests, and report anything that failed or was not run.
 - List the files added or moved and why, and flag tradeoffs.
+- After each milestone, write `docs/milestone-<number>-report.md` in the same format as the earlier reports.
 
 ## Code standards
 
