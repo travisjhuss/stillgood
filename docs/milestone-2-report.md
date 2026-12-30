@@ -88,6 +88,17 @@ How to read "Who": Travis asked for the phone menu, a one-inbox email setup and 
 - **Tradeoff:** the project has two ways of sending forms.
 - **Who:** Claude Code
 
+### 12. Go without a domain, and plan a demo login
+- **Status:** decided after the milestone was merged. Nothing is built yet
+- **Context:** Travis does not intend to get a domain until much later, if at all. Without one, email reaches only one inbox, so visitors cannot make their own accounts.
+- **Options:** a demo login, a free subdomain such as is-a.dev, a free student domain, sending through a separate Gmail account, or buying a domain for about $15 a year.
+- **Why:** the free Vercel address is enough for a portfolio, and people reviewing it can look around without signing up.
+- **Tradeoff:** visitors share one sample seller account, so it needs limits, such as resetting its data regularly. A domain can still be added later by verifying it with Resend and changing two settings in Vercel.
+- **What it changes later:**
+  - Milestone 9: add a "Try the demo" button that signs visitors in to a sample store with items in it.
+  - Milestone 5: show guests their private order link on the confirmation page too, because the email will not reach them.
+- **Who:** not getting a domain was Travis's choice. The demo login and the order link change were Claude Code's suggestions. Travis answered "great" and asked to add them to this report
+
 ## Changes to the project docs
 
 | File | Change |
@@ -105,18 +116,19 @@ How to read "Who": Travis asked for the phone menu, a one-inbox email setup and 
 - Sign up, confirm email, sign in, sign out and reset a password.
 - Create a store, edit it and see its public page.
 - The phone menu, matching the wireframe.
-- The new tables are on the Neon `dev` branch. Production gets them when the pull request is merged.
+- Pull request 4 was merged into `main` by Travis on December 30, 2026: https://github.com/travisjhuss/stillgood/pull/4
+- The new tables are on both Neon branches, `dev` and production.
 
 **Checked**
 - Lint, type check and build pass.
 - 71 unit and database tests pass. They cover each permission rule in the plan.
 - 72 browser tests pass, across 320px and 1280px. They cover the full sign-up flow, the menu and axe scans.
-- Travis signed up on the Vercel preview with a real email sent through Resend, and reported that it worked.
+- Travis signed up with a real email on the Vercel preview, and again on the live site after the merge. He reported that both worked.
+- Travis saw the new tables on Neon's production branch, which Neon shows as linked to the live site.
 - A failed migration stops the Vercel build command before the site is built.
 - Claude Code compared phone and desktop screenshots with the wireframes by eye.
 
 **Not checked**
-- Travis said the Vercel settings "should be correct", but the production database addresses were not confirmed one by one.
 - No screen reader pass, and no browser other than Chromium.
 
 **Problems along the way**
@@ -128,6 +140,7 @@ How to read "Who": Travis asked for the phone menu, a one-inbox email setup and 
 - The store form shows the web address while typing, but says whether it is taken only after sending. The wireframe shows "available" right away. Add this later?
 - What does the Stores link show? No store list is drawn (milestone 3).
 - Which image storage service should photos and logos use? (milestone 3)
-- From the build plan: Stillgood's trademark and domain are still unchecked. A domain is also needed before anyone else can sign up.
+- From the build plan: Stillgood's trademark is still unchecked. A domain is on hold (decision 12).
+- The build plan does not include the two changes from decision 12 yet. Add them in milestone 3.
 
 **Next:** milestone 3, listing and browsing.
