@@ -19,7 +19,8 @@ export default defineConfig({
   retries: isCI ? 1 : 0,
   reporter: isCI ? [["github"], ["html", { open: "never" }]] : "list",
   globalSetup: "./src/db/testing/prepare-test-database.ts",
-  use: { baseURL: APP_URL, trace: "on-first-retry" },
+  // A control that never appears fails the test quickly, and names what is missing.
+  use: { baseURL: APP_URL, trace: "on-first-retry", actionTimeout: 10_000 },
   projects: [
     { name: "phone-320", use: { ...devices["Desktop Chrome"], viewport: PHONE } },
     { name: "desktop-1280", use: { ...devices["Desktop Chrome"], viewport: DESKTOP } },
