@@ -13,21 +13,12 @@ type NavLinkProps = {
   desktopOnly?: boolean;
   /** Lines the text up with the right edge when the 44px touch target is wider than it. */
   alignEnd?: boolean;
-  /** Set to false until the page exists, so browsers do not preload a missing page. */
-  prefetch?: false;
 };
 
-function NavLink({
-  href,
-  label,
-  desktopOnly = false,
-  alignEnd = false,
-  prefetch,
-}: NavLinkProps) {
+function NavLink({ href, label, desktopOnly = false, alignEnd = false }: NavLinkProps) {
   return (
     <Link
       href={href}
-      prefetch={prefetch}
       className={`${NAV_ITEM_CLASSES} ${
         desktopOnly ? "hidden md:flex" : "flex"
       } ${alignEnd ? "justify-end" : ""}`}
@@ -45,7 +36,8 @@ type SiteHeaderProps = {
 /** The marketplace header shown on every page, with a skip link for keyboard users. */
 export function SiteHeader({ signOutAction }: SiteHeaderProps) {
   return (
-    <header>
+    // Positioned, so its stepped line stays in front of the shop's black panel.
+    <header className="relative">
       <a
         href={`#${MAIN_CONTENT_ID}`}
         className="caps-label sr-only bg-paper focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:flex focus:min-h-11 focus:items-center focus:px-4"
@@ -59,7 +51,7 @@ export function SiteHeader({ signOutAction }: SiteHeaderProps) {
         <div className="flex gap-8">
           <SiteMenu signOutAction={signOutAction} />
           <NavLink href="/" label="Shop" desktopOnly />
-          <NavLink href="/stores" label="Stores" desktopOnly prefetch={false} />
+          <NavLink href="/stores" label="Stores" desktopOnly />
         </div>
         {/* Tighter letters on the narrowest phones leave a gap beside the menu button. */}
         <Link

@@ -14,6 +14,9 @@
   --color-ink: #111111;
   --color-muted: #5c5c5c;
   --color-field-line: #767676;
+  /* Decorative: the backdrop behind photos and the thin lines between rows. */
+  --color-mist: #f4f4f4;
+  --color-rule: #dddddd;
   --color-magenta: #c4155a;
   --color-teal: #0e7c7b;
   /* Too light for text on white (3:1), so use it for decoration only. */
@@ -30,7 +33,9 @@
   --text-body: 0.9375rem;
   --text-body-lg: 1rem;
   --text-menu: 1.0625rem;
+  --text-store-name: 1.125rem;
   --text-subtitle: 1.25rem;
+  --text-price: 1.375rem;
   --text-title: 1.875rem;
   --text-title--line-height: 1.1;
   --text-title-lg: 2.5rem;
@@ -45,4 +50,7 @@
   /* Solid offset blocks, the art deco take on a shadow. */
   --shadow-block-bright: 6px 6px 0 var(--color-teal-bright);
   --shadow-block-teal: 6px 6px 0 var(--color-teal);
+  --shadow-block-magenta: 6px 6px 0 var(--color-magenta);
+  --shadow-block-violet: 6px 6px 0 var(--color-violet);
+  --shadow-block-pink: 6px 6px 0 var(--color-pink);
 }

@@ -15,18 +15,15 @@ type MenuLinkProps = {
   href: string;
   children: ReactNode;
   onFollow: () => void;
-  /** Set to false until the page exists, so browsers do not preload a missing page. */
-  prefetch?: false;
 };
 
 /** One row of the menu. The current page gets a magenta bar and heavier text. */
-function MenuLink({ href, children, onFollow, prefetch }: MenuLinkProps) {
+function MenuLink({ href, children, onFollow }: MenuLinkProps) {
   const isCurrent = usePathname() === href;
 
   return (
     <Link
       href={href}
-      prefetch={prefetch}
       onClick={onFollow}
       aria-current={isCurrent ? "page" : undefined}
       className={`${ROW_CLASSES} ${isCurrent ? "font-medium" : "font-light"}`}
@@ -109,7 +106,7 @@ export function SiteMenu({ signOutAction }: SiteMenuProps) {
                 </MenuLink>
               </li>
               <li>
-                <MenuLink href="/stores" onFollow={close} prefetch={false}>
+                <MenuLink href="/stores" onFollow={close}>
                   Stores
                 </MenuLink>
               </li>
@@ -135,6 +132,7 @@ export function SiteMenu({ signOutAction }: SiteMenuProps) {
             </ul>
             <Link
               href="/help"
+              // The page does not exist until milestone 7, so do not preload it.
               prefetch={false}
               onClick={close}
               className="caps-label mt-auto flex min-h-14 items-center px-10.5 no-underline hover:underline"

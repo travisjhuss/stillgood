@@ -3,8 +3,13 @@ import { redirect } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { PageMain } from "@/components/ui/page-main";
 import { PageTitle } from "@/components/ui/page-title";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { ACCOUNT_PATHS } from "@/features/accounts/account-paths";
 import { getCurrentUser } from "@/features/accounts/current-user";
+import { OwnListingList } from "@/features/listings/components/own-listing-list";
+import { startListingAction } from "@/features/listings/listing-actions";
+import { listOwnListings } from "@/features/listings/listing-queries";
 import { STORE_PATHS, publicStorePath } from "@/features/stores/store-paths";
 import { findOwnStore } from "@/features/stores/store-queries";
 
@@ -17,15 +22,41 @@ export default async function SellPage() {
   const store = await findOwnStore(user.id);
   if (!store) redirect(STORE_PATHS.create);
 
+  const listings = await listOwnListings(user.id);
+  const drafts = listings.filter(({ status }) => status === "draft");
+  const published = listings.filter(({ status }) => status === "published");
+
   return (
     <PageMain>
       <PageTitle>{store.name}</PageTitle>
-      <p>Your store is open. Listing items is the next part of Stillgood to be built.</p>
-      <div className="flex max-w-xl flex-col gap-6">
-        <ButtonLink href={publicStorePath(store.slug)}>View your store</ButtonLink>
-        <ButtonLink variant="outline" href={STORE_PATHS.edit}>
-          Edit store details
-        </ButtonLink>
+      <div className="flex max-w-xl flex-col gap-9">
+        <form action={startListingAction}>
+          <SubmitButton pendingLabel="Opening">List an item</SubmitButton>
+        </form>
+        <section>
+          <SectionHeading numeral="I">Listed</SectionHeading>
+          {published.length > 0 ? (
+            <OwnListingList listings={published} />
+          ) : (
+            <p className="pt-4">Nothing is listed yet. Items appear here once you publish them.</p>
+          )}
+        </section>
+        <section>
+          <SectionHeading numeral="II">Drafts</SectionHeading>
+          {drafts.length > 0 ? (
+            <OwnListingList listings={drafts} />
+          ) : (
+            <p className="pt-4">No drafts. You can save a listing at any point and finish it later.</p>
+          )}
+        </section>
+        <div className="flex flex-col gap-6">
+          <ButtonLink variant="outline" href={publicStorePath(store.slug)}>
+            View your store
+          </ButtonLink>
+          <ButtonLink variant="outline" href={STORE_PATHS.edit}>
+            Edit store details
+          </ButtonLink>
+        </div>
       </div>
     </PageMain>
   );

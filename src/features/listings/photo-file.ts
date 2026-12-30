@@ -1,5 +1,4 @@
-/** The largest photo the server takes. Shrunk photos are usually well under 1 MB. */
-export const PHOTO_MAX_BYTES = 3_500_000;
+import { PHOTO_MAX_BYTES } from "./photo-file-limit";
 
 /** Every JPEG starts with these bytes. A file's name and type can be faked, these are harder to. */
 const JPEG_SIGNATURE = [0xff, 0xd8, 0xff];
