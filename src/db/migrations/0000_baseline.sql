@@ -1,0 +1,1 @@
+-- Empty starting point. Proves the migration command works before any tables exist.
