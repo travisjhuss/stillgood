@@ -1,8 +1,9 @@
+import type { FieldError } from "./field-errors";
 import { Message } from "./message";
 
 type ErrorSummaryProps = {
-  /** One entry per invalid field. fieldId is the id passed to the field. */
-  errors: { fieldId: string; message: string }[];
+  /** One entry per invalid field. */
+  errors: FieldError[];
 };
 
 /** Lists every problem in a form, with a link to each field. Shows nothing if there are none. */

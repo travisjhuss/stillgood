@@ -14,3 +14,6 @@ test-results/
 
 next-env.d.ts
 *.tsbuildinfo
+
+# emails saved locally instead of being sent
+.emails/

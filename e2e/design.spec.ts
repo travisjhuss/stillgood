@@ -36,7 +36,7 @@ test("shows the header links drawn for this screen size", async ({ page, viewpor
   const nav = page.getByRole("navigation", { name: "Main" });
   const expected = isDesktop
     ? ["Shop", "Stores", "Stillgood", "Sell", "Sign in"]
-    : ["Shop", "Stillgood", "Sell"];
+    : ["Stillgood", "Sell"];
   await expect(nav.getByRole("link").filter({ visible: true })).toHaveText(expected);
 });
 

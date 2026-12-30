@@ -1,6 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
+import { loadLocalEnv } from "./src/db/load-local-env";
+import { readTestDatabaseUrl } from "./src/db/testing/test-database-url";
+
+loadLocalEnv();
 
 const PORT = 3100;
+const APP_URL = `http://localhost:${PORT}`;
 const isCI = Boolean(process.env.CI);
 
 // The two widths CLAUDE.md asks every page to be checked at.
@@ -13,7 +18,8 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   reporter: isCI ? [["github"], ["html", { open: "never" }]] : "list",
-  use: { baseURL: `http://localhost:${PORT}`, trace: "on-first-retry" },
+  globalSetup: "./src/db/testing/prepare-test-database.ts",
+  use: { baseURL: APP_URL, trace: "on-first-retry" },
   projects: [
     { name: "phone-320", use: { ...devices["Desktop Chrome"], viewport: PHONE } },
     { name: "desktop-1280", use: { ...devices["Desktop Chrome"], viewport: DESKTOP } },
@@ -21,7 +27,15 @@ export default defineConfig({
   // Tests the production build, so run `pnpm build` first.
   webServer: {
     command: `pnpm start --port ${PORT}`,
-    url: `http://localhost:${PORT}`,
+    url: APP_URL,
     reuseExistingServer: false,
+    // Fixed values, so tests never use real accounts, secrets or the dev database.
+    env: {
+      APP_URL,
+      DATABASE_URL: readTestDatabaseUrl(),
+      BETTER_AUTH_SECRET: "only-for-tests-and-not-a-real-secret",
+      EMAIL_ALLOWED_RECIPIENT: "seller@example.com",
+      RESEND_API_KEY: "",
+    },
   },
 });

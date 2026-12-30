@@ -42,14 +42,17 @@ Accepted December 28. Tool versions, the Postgres driver and the CI service were
 | Images | Object storage, chosen at milestone 3 | Neon holds the database only, so photos need their own storage |
 | Payments | Stripe Connect, separate charges and transfers | Holds money until delivery |
 | Shipping | Shippo or EasyPost, chosen at milestone 6 | QR codes for the post office |
-| Email | A transactional email service, chosen at milestone 2 | Verification, receipts, order links |
+| Email | Resend | Verification, receipts, order links. Without a domain it can still send to one inbox |
+| Form checks | Zod | One set of rules for the browser and the server |
 | Hosting | Vercel | Simple deploys and previews |
 | Tests | Vitest, Playwright and axe | Logic, main flows and accessibility |
 | CI | GitHub Actions with a temporary Postgres | Runs on every push, with no secrets in the public repo |
 
 Vercel’s free Hobby plan is for non-commercial use and runs scheduled jobs once a day at most. That is fine for a demo. So check hold and review expiry when the page or record is read, and use a daily job for payout release and missed ship dates. Running it for real would mean a paid plan.
 
-**Databases:** two Neon branches, one for production and one shared by local work and Vercel previews.
+**Databases:** two Neon branches, one for production and one shared by local work and Vercel previews. Tests use a separate local database.
+
+**Migrations:** Vercel applies them just before each production build. Previews never do, so `dev` is updated by hand with `pnpm db:migrate`. Because the old version runs until the new one is ready, add columns first and remove old ones in a later release.
 
 **Pushing:** milestone 0 goes straight to `main`. After that, each milestone gets a branch and a pull request.
 
@@ -95,10 +98,11 @@ These go in `CLAUDE.md`.
 - Admin, sign-in, password reset and contact support are now in the wireframes. Desktop layouts are drawn for browse, item, store, checkout and seller sales. Tablet widths are not drawn.
 - Support messages need somewhere to go. Proposed: email them to you (milestone 7).
 - Not drawn: restoring a removed listing (milestone 8).
-- The phone header has no link to Sign in or Stores. Decide how phone users reach them in milestone 2.
+- Milestone 2 added the phone menu. Its Stores and Help links lead to “page not found” until milestones 3 and 7. The desktop header has no Help link yet.
+- Milestone 2 added screens that were not drawn: check your email after sign-up, confirmation link expired, sign in after confirming, the seller’s store page and edit store details.
 - The desktop header links to Stores, but no store list is drawn. Decide what it shows in milestone 3.
 - The page not found screen was not drawn. Milestone 1 added a simple one.
 
 **Still open**
 
-- Stillgood’s trademark and domain are unchecked.
+- Stillgood’s trademark and domain are unchecked. Until there is a domain, only one inbox can get email, so only test accounts can sign up.
