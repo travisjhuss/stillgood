@@ -14,7 +14,7 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/re
 
   if (typeof token === "string" && token) {
     return (
-      <PageMain>
+      <PageMain width="narrow">
         <PageTitle>New password</PageTitle>
         <NewPasswordForm token={token} />
       </PageMain>
@@ -22,9 +22,9 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/re
   }
 
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <PageTitle>Link expired</PageTitle>
-      <div className="flex max-w-xl flex-col gap-6">
+      <div className="flex flex-col gap-6">
         <Message variant="error" title="That reset link no longer works.">
           <p>Links last 1 hour and work once.</p>
         </Message>

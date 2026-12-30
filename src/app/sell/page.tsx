@@ -27,9 +27,9 @@ export default async function SellPage() {
   const published = listings.filter(({ status }) => status === "published");
 
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <PageTitle>{store.name}</PageTitle>
-      <div className="flex max-w-xl flex-col gap-9">
+      <div className="flex flex-col gap-9">
         <form action={startListingAction}>
           <SubmitButton pendingLabel="Opening">List an item</SubmitButton>
         </form>

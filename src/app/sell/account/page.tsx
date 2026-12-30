@@ -14,7 +14,7 @@ export default async function SellerAccountPage() {
   if (await getCurrentUser()) redirect(ACCOUNT_PATHS.afterSignIn);
 
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <SignUp
         heading={
           <>

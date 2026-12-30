@@ -20,7 +20,7 @@ export default async function EditListingPage({ params }: PageProps<"/sell/listi
 
   const isPublished = listing.status === "published";
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <PageTitle>{isPublished || listing.name ? "Edit listing" : "New listing"}</PageTitle>
       <ListingForm
         listingId={listing.id}

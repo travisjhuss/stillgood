@@ -14,9 +14,9 @@ export default async function SignInPage() {
   if (await getCurrentUser()) redirect(ACCOUNT_PATHS.afterSignIn);
 
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <SignIn heading={<PageTitle>Sign in</PageTitle>} />
-      <div className="flex max-w-xl flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <p>Buying? You do not need an account.</p>
         <ButtonLink variant="outline" href={ACCOUNT_PATHS.signUp}>
           Open a store

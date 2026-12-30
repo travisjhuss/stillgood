@@ -40,7 +40,7 @@ export default async function PreviewListingPage({
         <p>Only you can see it until you publish.</p>
       </Message>
       <ItemDetails item={item} />
-      <div className="flex max-w-xl flex-col gap-6">
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
         {hasPayoutsConnected() ? (
           <form action={publishListingAction.bind(null, listing.id)}>
             <SubmitButton pendingLabel="Publishing">Publish</SubmitButton>

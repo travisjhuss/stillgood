@@ -17,7 +17,7 @@ export default async function CreateStorePage() {
   if (await findOwnStore(user.id)) redirect(STORE_PATHS.home);
 
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <PageTitle>Your store</PageTitle>
       <p className="text-small text-muted">Step 2 of 2 · Details</p>
       <StoreForm />
