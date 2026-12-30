@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageMain } from "@/components/ui/page-main";
 import { PageTitle } from "@/components/ui/page-title";
+import { Pagination } from "@/components/ui/pagination";
+import { ItemGrid } from "@/features/listings/components/item-grid";
+import { SHOP_PARAMS, readShopParams } from "@/features/listings/shop-filters";
+import { listStoreItems } from "@/features/listings/shop-queries";
 import { EmptyRacks } from "@/features/stores/components/empty-racks";
+import { publicStorePath } from "@/features/stores/store-paths";
 import { findPublicStore } from "@/features/stores/store-queries";
 
 /** Uses the store's name and bio in the browser tab and in search results. */
@@ -11,10 +16,12 @@ export async function generateMetadata({ params }: PageProps<"/stores/[slug]">):
   return store ? { title: store.name, description: store.bio || undefined } : {};
 }
 
-/** A store's public page. Milestone 3 adds its items and milestone 4 its own look. */
-export default async function StorePage({ params }: PageProps<"/stores/[slug]">) {
+/** A store's public page with its items. Milestone 4 adds its own look. */
+export default async function StorePage({ params, searchParams }: PageProps<"/stores/[slug]">) {
   const store = await findPublicStore((await params).slug);
   if (!store) notFound();
+  const requestedPage = Number(readShopParams(await searchParams)[SHOP_PARAMS.page] ?? 1);
+  const { items, page, pageCount } = await listStoreItems(store.id, requestedPage);
 
   return (
     <PageMain>
@@ -29,7 +36,12 @@ export default async function StorePage({ params }: PageProps<"/stores/[slug]">)
           ))}
         </ul>
       )}
-      <EmptyRacks />
+      {items.length > 0 ? <ItemGrid items={items} /> : <EmptyRacks />}
+      <Pagination
+        page={page}
+        pageCount={pageCount}
+        toPath={(target) => `${publicStorePath(store.slug)}?${SHOP_PARAMS.page}=${target}`}
+      />
     </PageMain>
   );
 }
