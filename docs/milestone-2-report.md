@@ -99,7 +99,7 @@ How to read "Who": Travis asked for the phone menu, a one-inbox email setup and 
 
 ## Current state
 
-**Milestone 2 works in tests:** "a seller can sign up, verify email and create a store". It has not been tried with a real email yet.
+**Milestone 2 has met its goal:** "a seller can sign up, verify email and create a store".
 
 **Done**
 - Sign up, confirm email, sign in, sign out and reset a password.
@@ -111,11 +111,11 @@ How to read "Who": Travis asked for the phone menu, a one-inbox email setup and 
 - Lint, type check and build pass.
 - 71 unit and database tests pass. They cover each permission rule in the plan.
 - 72 browser tests pass, across 320px and 1280px. They cover the full sign-up flow, the menu and axe scans.
+- Travis signed up on the Vercel preview with a real email sent through Resend, and reported that it worked.
 - A failed migration stops the Vercel build command before the site is built.
 - Claude Code compared phone and desktop screenshots with the wireframes by eye.
 
 **Not checked**
-- No real email has been sent through Resend.
 - Travis said the Vercel settings "should be correct", but the production database addresses were not confirmed one by one.
 - No screen reader pass, and no browser other than Chromium.
 
