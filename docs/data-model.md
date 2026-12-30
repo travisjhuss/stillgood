@@ -15,7 +15,7 @@ Order · id PK · listing\_id FK · buyer\_id FK · item\_price\_cents · shippi
 BlockedEmail · email PK · reason · blocked\_at\
 HoldCooldown · listing\_id FK · visitor\_key · email · wait\_until\
 Photo · id PK · listing\_id FK · image\_url · type · position · description\
-Measurement · id PK · listing\_id FK · name · inches\
+Measurement · listing\_id PK FK · name PK · inches\
 Flag · id PK · listing\_id FK · reporter\_id FK · reason · status
 
 Crow’s foot notation: two bars mean exactly one, a circle and bar mean zero or one, and a circle and fork mean zero or many. PK is a primary key, FK a foreign key and UK a unique value. A listing can have more than one order over time, such as after a refund, but only one active order. A review is unique per order and side, buyer or seller.
