@@ -10,6 +10,11 @@
     @apply underline underline-offset-2 hover:decoration-2;
   }
 
+  /* Keeps the page still while a dialog covers it. */
+  html:has(dialog:modal) {
+    @apply overflow-hidden;
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-3 outline-ink;
   }
@@ -21,4 +26,17 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
+}
+
+/* Slides the phone menu in from the left, unless the visitor asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu[open] {
+    animation: site-menu-in 200ms ease-out;
+  }
+
+  @keyframes site-menu-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
 }

@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { MAIN_CONTENT_ID } from "./page-main";
+import { SiteMenu } from "./site-menu";
+import { SteppedLine } from "./stepped-line";
+
+const NAV_ITEM_CLASSES =
+  "caps-label min-h-11 min-w-11 items-center whitespace-nowrap no-underline hover:underline";
 
 type NavLinkProps = {
   href: string;
   label: string;
-  /** Phones show only the two main links. Milestone 2 decides how they reach the rest. */
+  /** Phones reach these links through the menu. */
   desktopOnly?: boolean;
   /** Lines the text up with the right edge when the 44px touch target is wider than it. */
   alignEnd?: boolean;
@@ -23,7 +28,7 @@ function NavLink({
     <Link
       href={href}
       prefetch={prefetch}
-      className={`caps-label min-h-11 min-w-11 items-center whitespace-nowrap no-underline hover:underline ${
+      className={`${NAV_ITEM_CLASSES} ${
         desktopOnly ? "hidden md:flex" : "flex"
       } ${alignEnd ? "justify-end" : ""}`}
     >
@@ -32,27 +37,13 @@ function NavLink({
   );
 }
 
-/** The bright teal line that steps down under the marketplace name. */
-function SteppedLine() {
-  return (
-    <div aria-hidden="true" className="flex text-teal-bright">
-      {/* Each side overlaps the steps by 1px so no gap shows at odd widths. */}
-      <span className="-mr-px h-1 flex-1 bg-current" />
-      <svg width="62" height="16" viewBox="0 0 62 16" fill="none" className="shrink-0">
-        <path
-          d="M0 2H1V6H11V10H21V14H41V10H51V6H61V2H62"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinejoin="miter"
-        />
-      </svg>
-      <span className="-ml-px h-1 flex-1 bg-current" />
-    </div>
-  );
-}
+type SiteHeaderProps = {
+  /** Signs the person out, or null when nobody is signed in. */
+  signOutAction: (() => Promise<void>) | null;
+};
 
 /** The marketplace header shown on every page, with a skip link for keyboard users. */
-export function SiteHeader() {
+export function SiteHeader({ signOutAction }: SiteHeaderProps) {
   return (
     <header>
       <a
@@ -66,7 +57,8 @@ export function SiteHeader() {
         className="grid grid-cols-[1fr_auto_1fr] items-center px-5 py-2 md:px-14 md:py-3.5"
       >
         <div className="flex gap-8">
-          <NavLink href="/" label="Shop" />
+          <SiteMenu signOutAction={signOutAction} />
+          <NavLink href="/" label="Shop" desktopOnly />
           <NavLink href="/stores" label="Stores" desktopOnly prefetch={false} />
         </div>
         <Link
@@ -76,8 +68,16 @@ export function SiteHeader() {
           Stillgood
         </Link>
         <div className="flex justify-end gap-8">
-          <NavLink href="/sell" label="Sell" alignEnd prefetch={false} />
-          <NavLink href="/sign-in" label="Sign in" desktopOnly alignEnd prefetch={false} />
+          <NavLink href="/sell" label="Sell" alignEnd />
+          {signOutAction ? (
+            <form action={signOutAction} className="hidden md:block">
+              <button type="submit" className={`${NAV_ITEM_CLASSES} flex cursor-pointer`}>
+                Sign out
+              </button>
+            </form>
+          ) : (
+            <NavLink href="/sign-in" label="Sign in" desktopOnly alignEnd />
+          )}
         </div>
       </nav>
       <SteppedLine />
