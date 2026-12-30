@@ -3,7 +3,8 @@
 A vintage-only resale marketplace with themed seller stores. This is a portfolio
 project in progress, and Stripe runs in test mode only.
 
-**Status:** milestone 0, setup. See [the build plan](docs/build-plan.md) for what comes next.
+**Status:** milestone 1, design basics. The shared colors, type and components are
+shown at `/design`. See [the build plan](docs/build-plan.md) for what comes next.
 
 ## Run it locally
 

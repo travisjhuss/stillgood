@@ -1,0 +1,47 @@
+/*
+ * Marketplace design tokens. Tailwind turns each one into utility classes, such as
+ * --color-ink into text-ink and bg-ink. Values come from docs/visual-guidelines.md
+ * and the wireframes. Seller store themes get their own tokens in milestone 4.
+ */
+@theme {
+  /* Remove Tailwind's defaults so only Stillgood's own values can be used. */
+  --color-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+  --radius-*: initial;
+
+  --color-paper: #ffffff;
+  --color-ink: #111111;
+  --color-muted: #5c5c5c;
+  --color-field-line: #767676;
+  --color-magenta: #c4155a;
+  --color-teal: #0e7c7b;
+  /* Too light for text on white (3:1), so use it for decoration only. */
+  --color-teal-bright: #15a6a1;
+  /* Use ink text on pink. Magenta text on pink is only about 3:1. */
+  --color-pink: #f4a6b8;
+  --color-violet: #7e6bb5;
+
+  --font-sans: var(--font-jost), sans-serif;
+
+  /* Sizes are in rem so text follows the visitor's browser text size. */
+  --text-label: 0.75rem;
+  --text-small: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-body-lg: 1rem;
+  --text-subtitle: 1.25rem;
+  --text-title: 1.875rem;
+  --text-title--line-height: 1.1;
+  --text-title-lg: 2.5rem;
+  --text-title-lg--line-height: 1.1;
+  --text-wordmark: 1.0625rem;
+  --text-wordmark-lg: 1.5rem;
+
+  --tracking-title: 0.06em;
+  --tracking-label: 0.22em;
+  --tracking-wordmark: 0.34em;
+
+  /* Solid offset blocks, the art deco take on a shadow. */
+  --shadow-block-bright: 6px 6px 0 var(--color-teal-bright);
+  --shadow-block-teal: 6px 6px 0 var(--color-teal);
+}

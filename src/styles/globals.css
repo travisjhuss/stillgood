@@ -1,1 +1,24 @@
 @import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-body leading-[1.45] text-ink md:text-body-lg;
+  }
+
+  a {
+    @apply underline underline-offset-2 hover:decoration-2;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-ink;
+  }
+}
+
+/* Small tracked capitals for labels, navigation, buttons and section headings. */
+@utility caps-label {
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}

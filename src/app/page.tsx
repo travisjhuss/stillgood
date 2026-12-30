@@ -1,8 +1,11 @@
+import { PageMain } from "@/components/ui/page-main";
+import { PageTitle } from "@/components/ui/page-title";
+
 /** Placeholder home page that proves the deploy works. Milestone 3 replaces it with browse. */
 export default function HomePage() {
   return (
-    <main>
-      <h1>Stillgood</h1>
-    </main>
+    <PageMain>
+      <PageTitle>Stillgood</PageTitle>
+    </PageMain>
   );
 }

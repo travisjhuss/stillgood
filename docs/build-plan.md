@@ -95,6 +95,9 @@ These go in `CLAUDE.md`.
 - Admin, sign-in, password reset and contact support are now in the wireframes. Desktop layouts are drawn for browse, item, store, checkout and seller sales. Tablet widths are not drawn.
 - Support messages need somewhere to go. Proposed: email them to you (milestone 7).
 - Not drawn: restoring a removed listing (milestone 8).
+- The phone header has no link to Sign in or Stores. Decide how phone users reach them in milestone 2.
+- The desktop header links to Stores, but no store list is drawn. Decide what it shows in milestone 3.
+- The page not found screen was not drawn. Milestone 1 added a simple one.
 
 **Still open**
 

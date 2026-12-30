@@ -7,7 +7,7 @@ Art deco with a nod to Patrick Nagel’s flat 1980s poster style, chosen by Trav
 | Area | Rule |
 | --- | --- |
 | Palette | White page, black #111111, magenta #C4155A, deep teal #0E7C7B, bright teal #15A6A1 (header line, decoration only), pink #F4A6B8, violet #7E6BB5 |
-| Type | Jost: large bold capitals set left for titles, small tracked capitals for labels |
+| Type | Jost: large medium-weight (500) capitals set left for titles, small tracked capitals for labels |
 | Shape | Square corners, 2px black outlines, solid color blocks offset behind photos and key panels |
 | Signature move | A stepped bright teal line under the marketplace name, and one stepped doorway on the browse page |
 | Numbering | Roman numerals on pink tags for form sections |
