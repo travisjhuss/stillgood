@@ -43,11 +43,11 @@ function OwnListingRow({ listing, index }: { listing: OwnListing; index: number 
         <div className="flex flex-wrap gap-x-6">
           {isPublished && (
             <Link href={itemPath(id)} className={LINK_CLASSES}>
-              View<span className="sr-only">: {name}</span>
+              View<span className="sr-only"> {name}</span>
             </Link>
           )}
           <Link href={editListingPath(id)} className={LINK_CLASSES}>
-            Edit<span className="sr-only">: {name}</span>
+            Edit<span className="sr-only"> {name}</span>
           </Link>
           <ConfirmDialog
             trigger={isPublished ? "Sold elsewhere, remove" : "Delete draft"}

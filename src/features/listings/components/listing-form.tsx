@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { ErrorSummary } from "@/components/ui/error-summary";
 import { FormLayout } from "@/components/ui/form-layout";
 import { Message } from "@/components/ui/message";
@@ -31,19 +31,27 @@ export function ListingForm({ listingId, isPublished, values, photoUrls }: Listi
   const [state, formAction] = useActionState(saveListingAction.bind(null, listingId), { values });
   const [category, setCategory] = useState(values.category);
   const { errors = [] } = state;
+  const outcome = useRef<HTMLDivElement>(null);
   const section = { values: state.values, errors };
+
+  // The buttons are far below the message on a phone, so bring people up to it.
+  useEffect(() => {
+    if (state.saved || state.errors) outcome.current?.focus();
+  }, [state]);
 
   return (
     <FormLayout action={formAction}>
-      <ErrorSummary errors={errors} />
-      {state.saved && (
-        <Message
-          variant="notice"
-          title={isPublished ? "Your changes are saved." : "Your draft is saved."}
-        >
-          {isPublished && <TextLink href={itemPath(listingId)}>View the item</TextLink>}
-        </Message>
-      )}
+      <div ref={outcome} tabIndex={-1} className="empty:hidden">
+        <ErrorSummary errors={errors} />
+        {state.saved && (
+          <Message
+            variant="notice"
+            title={isPublished ? "Your changes are saved." : "Your draft is saved."}
+          >
+            {isPublished && <TextLink href={itemPath(listingId)}>View the item</TextLink>}
+          </Message>
+        )}
+      </div>
       <FormSection numeral="I" title="Photos">
         <p className="text-small text-muted">
           Photos save as you add them. Describe each one for people who cannot see it, such as “Tan

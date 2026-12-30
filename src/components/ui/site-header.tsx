@@ -36,8 +36,8 @@ type SiteHeaderProps = {
 /** The marketplace header shown on every page, with a skip link for keyboard users. */
 export function SiteHeader({ signOutAction }: SiteHeaderProps) {
   return (
-    // Positioned, so its stepped line stays in front of the shop's black panel.
-    <header className="relative">
+    // Raised, so its stepped line stays in front of the shop's black panel.
+    <header className="relative z-1">
       <a
         href={`#${MAIN_CONTENT_ID}`}
         className="caps-label sr-only bg-paper focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:flex focus:min-h-11 focus:items-center focus:px-4"

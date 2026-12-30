@@ -44,7 +44,7 @@ export function ConfirmDialog({
         className="min-h-11 min-w-11 cursor-pointer text-left underline underline-offset-2 hover:decoration-2"
       >
         {trigger}
-        <span className="sr-only">: {triggerContext}</span>
+        <span className="sr-only"> {triggerContext}</span>
       </button>
       <dialog
         ref={dialog}

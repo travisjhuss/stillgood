@@ -15,7 +15,7 @@ export function PhotoViewer({ photos }: { photos: ItemPhoto[] }) {
 
   return (
     <div className="flex min-w-0 flex-col gap-2 md:flex-row-reverse md:gap-5">
-      <div className="h-110 max-h-[80vh] min-w-0 flex-1 pr-1.5 md:h-215 md:max-h-none md:flex-1">
+      <div className="h-110 max-h-[80vh] min-w-0 pr-1.5 md:h-215 md:max-h-none md:flex-1">
         <PhotoFrame
           photo={photo}
           color="magenta"

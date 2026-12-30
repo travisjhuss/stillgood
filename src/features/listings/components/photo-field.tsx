@@ -18,6 +18,7 @@ type PhotoFieldProps = {
   slot: PhotoSlot;
   url: string | undefined;
   onChange: (url: string | undefined) => void;
+  /** The saved description. */
   description: string;
   error?: string;
   descriptionError?: string;
@@ -38,6 +39,8 @@ export function PhotoField({
 }: PhotoFieldProps) {
   const [progress, setProgress] = useState("");
   const [problem, setProblem] = useState("");
+  // Kept here, so a removed photo's words are not left behind for the next one.
+  const [words, setWords] = useState(description);
   const { position, label, required } = slot;
   const id = photoFieldId(position);
   const messageId = `${id}-message`;
@@ -74,7 +77,10 @@ export function PhotoField({
     run("Removing", async () => {
       const result = await removePhotoAction(listingId, position);
       if (result.error) setProblem(result.error);
-      else onChange(undefined);
+      else {
+        setWords("");
+        onChange(undefined);
+      }
     });
 
   return (
@@ -135,7 +141,8 @@ export function PhotoField({
             id={photoDescriptionFieldId(position)}
             name={photoDescriptionFieldId(position)}
             label={`Describe the photo: ${label}`}
-            defaultValue={description}
+            value={words}
+            onChange={(event) => setWords(event.target.value)}
             error={descriptionError}
           />
           <button
