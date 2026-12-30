@@ -23,7 +23,7 @@ export function EmailSent({ title, children }: EmailSentProps) {
       <PageTitle ref={heading} tabIndex={-1}>
         Check your email
       </PageTitle>
-      <div className="flex max-w-xl flex-col gap-6">
+      <div className="flex flex-col gap-6">
         <Message variant="notice" title={title}>
           <p>It works for 1 hour.</p>
         </Message>

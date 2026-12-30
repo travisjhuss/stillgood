@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Reset password" };
 /** Sends a link for choosing a new password. */
 export default function ForgotPasswordPage() {
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <EmailRequest
         kind="password-reset"
         heading={

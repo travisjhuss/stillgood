@@ -40,3 +40,26 @@
     }
   }
 }
+
+/* Cuts the store of the week's photo to its stepped frame. The points follow the
+   frame drawn in store-of-the-week.tsx, as parts of its 390 by 372 box. */
+@utility doorway-photo {
+  clip-path: polygon(
+    10.26% 93.01%,
+    10.26% 29.57%,
+    17.95% 29.57%,
+    17.95% 21.51%,
+    28.21% 21.51%,
+    28.21% 13.44%,
+    41.03% 13.44%,
+    41.03% 6.99%,
+    58.97% 6.99%,
+    58.97% 13.44%,
+    71.79% 13.44%,
+    71.79% 21.51%,
+    82.05% 21.51%,
+    82.05% 29.57%,
+    89.74% 29.57%,
+    89.74% 93.01%
+  );
+}

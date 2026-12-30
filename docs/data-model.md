@@ -10,12 +10,12 @@ Follow · user\_id PK FK · store\_id PK FK\
 User · id PK · email UK · username UK · email\_verified · interests · shipping\_address\
 Review · id PK · order\_id FK · author\_id FK · rating · comment · submitted\_at · shown\_at · author\_role\
 Store · id PK · owner\_id FK UK · name UK · slug UK · bio · aesthetic\_tags · logo\_url · theme · ship\_from\_address · stripe\_account\_id · last\_featured\_at\
-Listing · id PK · store\_id FK · name · description · category · brand · era · materials · condition · flaws · price\_cents · package\_weight · status · reserved\_until · reserved\_by · hold\_extended · featured\_position\
+Listing · id PK · store\_id FK · name · description · category · brand · era · size · materials · condition · flaws · price\_cents · package\_weight\_oz · status · published\_at · reserved\_until · reserved\_by · hold\_extended · featured\_position\
 Order · id PK · listing\_id FK · buyer\_id FK · item\_price\_cents · shipping\_cents · fee\_cents · ship\_to\_address · payment\_id · transfer\_id · refund\_id · tracking\_number · status · created\_at · shipped\_at · delivered\_at · problem\_note · problem\_reported\_at · resolved\_at · buyer\_email · access\_token UK\
 BlockedEmail · email PK · reason · blocked\_at\
 HoldCooldown · listing\_id FK · visitor\_key · email · wait\_until\
-Photo · id PK · listing\_id FK · image\_url · type · position\
-Measurement · id PK · listing\_id FK · name · inches\
+Photo · id PK · listing\_id FK · image\_url · type · position · description\
+Measurement · listing\_id PK FK · name PK · inches\
 Flag · id PK · listing\_id FK · reporter\_id FK · reason · status
 
 Crow’s foot notation: two bars mean exactly one, a circle and bar mean zero or one, and a circle and fork mean zero or many. PK is a primary key, FK a foreign key and UK a unique value. A listing can have more than one order over time, such as after a refund, but only one active order. A review is unique per order and side, buyer or seller.
@@ -26,8 +26,8 @@ Crow’s foot notation: two bars mean exactly one, a circle and bar mean zero or
 | --- | --- |
 | User | email, username, interests, shipping address |
 | Store | owner, name, web address, bio, aesthetic tags, logo, theme (preset, colors, fonts), ship-from address, Stripe account ID, last featured date |
-| Listing | store, name, description, category, brand, era, materials, condition, flaws, price, package weight, status, reserved until, reserved by (visitor key of the buyer holding it), hold extended, featured position (1 to 3, empty if not featured) |
-| Photo | listing, image, type, position |
+| Listing | store, name, description, category, era, size on tag, brand, materials, condition, flaws, “unknown” or “none” ticks for brand, materials and flaws, price, package weight in ounces, status, published date, reserved until, reserved by (visitor key of the buyer holding it), hold extended, featured position (1 to 3, empty if not featured) |
+| Photo | listing, image, type, position (1 to 8), text description |
 | Measurement | listing, name (such as pit to pit or inseam), value in inches |
 | Order | listing, buyer, item price, shipping price, platform fee, address, payment ID, transfer ID, refund ID, tracking number, status, dates, problem note, buyer email, private link token (buyer is empty for guests) |
 | Review | order, author, rating, comment, date shown, buyer or seller side (author is empty for guests) |
@@ -39,9 +39,11 @@ Crow’s foot notation: two bars mean exactly one, a circle and bar mean zero or
 
 **Ship-from address:** stored as street, unit, city, state and ZIP. It is private to the store’s owner.
 
-**Added when needed:** milestone 2 created User and Store without the fields later milestones use, such as interests, shipping address, logo, theme and Stripe account ID.
+**Added when needed:** milestone 2 created User and Store without the fields later milestones use, such as interests, shipping address, logo, theme and Stripe account ID. Milestone 3 created Listing, Photo and Measurement without the hold and featured fields.
 
-**Listing status:** draft, published, reserved, sold, removed.
+**Listing status:** draft, published, reserved, sold, removed. A draft may have gaps. The database refuses a published listing without its name, category, era, condition, price and weight.
+
+**Search:** each listing has a search column that Postgres fills in from its name, description, category, era, size, brand and materials.
 
 **Order status:** paid, shipped, delivered, released. A problem branches to under review, then released or refunded. A missed ship date ends in refunded.
 

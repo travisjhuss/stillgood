@@ -17,3 +17,6 @@ next-env.d.ts
 
 # emails saved locally instead of being sent
 .emails/
+
+# photos saved locally instead of in Vercel Blob
+.photos/

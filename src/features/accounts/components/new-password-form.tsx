@@ -36,7 +36,7 @@ export function NewPasswordForm({ token }: { token: string }) {
 
   if (state.saved) {
     return (
-      <div className="flex max-w-xl flex-col gap-6">
+      <div className="flex flex-col gap-6">
         <Message variant="notice" title="Your new password is saved.">
           <p>Any other devices have been signed out.</p>
         </Message>

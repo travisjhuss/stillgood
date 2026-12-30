@@ -22,6 +22,14 @@ for (const [path, heading] of [
   });
 }
 
+test("centers the form under the header", async ({ page, viewport }) => {
+  await page.goto("/sign-in");
+  const form = await page.getByRole("main").locator("form").boundingBox();
+  const spaceRight = viewport!.width - (form!.x + form!.width);
+  // A scroll bar can shift the middle by a few pixels.
+  expect(Math.abs(form!.x - spaceRight)).toBeLessThan(20);
+});
+
 test("lists sign-up mistakes, links them to fields and keeps what was typed", async ({ page }) => {
   await submitSignUp(page, { email: "seller@example", username: "no spaces", password: "short" });
 

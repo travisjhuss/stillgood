@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Page not found" };
 /** Shown for any address without a page, including header links that are not built yet. */
 export default function NotFoundPage() {
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <PageTitle>Page not found</PageTitle>
       <p>This page may not be built yet, or the link may be wrong.</p>
       <div className="max-w-sm">

@@ -39,7 +39,7 @@ Accepted December 28. Tool versions, the Postgres driver and the CI service were
 | Database | Postgres on Neon, with Drizzle | Matches the data model, and the queries stay close to SQL |
 | Database driver | `pg` | Works the same with Neon and a plain Postgres, and supports the transactions holds need |
 | Sign-in | Better Auth | Recommended for new projects by the Auth.js team |
-| Images | Object storage, chosen at milestone 3 | Neon holds the database only, so photos need their own storage |
+| Images | Vercel Blob, with a separate store for previews and local work | Neon holds the database only. Blob is built into the hosting already in use |
 | Payments | Stripe Connect, separate charges and transfers | Holds money until delivery |
 | Shipping | Shippo or EasyPost, chosen at milestone 6 | QR codes for the post office |
 | Email | Resend | Verification, receipts, order links. Without a domain it can still send to one inbox |
@@ -67,13 +67,18 @@ Each one ends with something deployed that you can click through.
 | 2 | Accounts and store setup | A seller can sign up, verify email and create a store |
 | 3 | Listing and browsing | A seller publishes an item and a visitor can find it |
 | 4 | Store themes | All five presets and custom colors work with readable text, and featured items show at the top of the store |
-| 5 | Checkout and hold | A guest pays with a test card, and two buyers cannot get the same item |
+| 5 | Checkout and hold | A guest pays with a test card, two buyers cannot get the same item, and the confirmation page shows guests their private order link |
 | 6 | Payouts, shipping and tracking | A seller connects Stripe and gets a QR code, and the order updates |
 | 7 | Release, problems and admin | Money is released or refunded in every case in the user flows |
 | 8 | Reviews, follows, flags and blocked emails | Reviews stay hidden until both submit or 7 days pass |
-| 9 | Finish: empty and error states, demo data, manual accessibility pass, README | A stranger can try it without help |
+| 9 | Finish: empty and error states, demo data, a “Try the demo” button, manual accessibility pass, README | A stranger can try it without help |
 
-Themes come early, at milestone 4, so you have something worth showing before payments are built. Sellers need payouts connected to publish, so until milestone 6 use a test-only switch that treats a store as connected.
+Themes come early, at milestone 4, so you have something worth showing before payments are built. Sellers need payouts connected to publish, so until milestone 6 a test-only switch treats stores as connected. It is a server setting, `TEST_PAYOUTS_CONNECTED`, that no page or request can read or change. Milestone 6 deletes it.
+
+**No domain for now:** email reaches one inbox, so visitors cannot make their own accounts or get order emails.
+
+- Milestone 5: show guests their order link on the confirmation page, as well as emailing it.
+- Milestone 9: “Try the demo” signs visitors in to a sample store with items in it. Visitors share that account, so limit its uploads and reset its data regularly. Going over Vercel Blob’s free limits locks it for 30 days.
 
 ## Rules for every milestone
 
@@ -98,9 +103,9 @@ These go in `CLAUDE.md`.
 - Admin, sign-in, password reset and contact support are now in the wireframes. Desktop layouts are drawn for browse, item, store, checkout and seller sales. Tablet widths are not drawn.
 - Support messages need somewhere to go. Proposed: email them to you (milestone 7).
 - Not drawn: restoring a removed listing (milestone 8).
-- Milestone 2 added the phone menu. Its Stores and Help links lead to “page not found” until milestones 3 and 7. The desktop header has no Help link yet.
+- Milestone 2 added the phone menu. Its Help link leads to “page not found” until milestone 7. The desktop header has no Help link yet.
 - Milestone 2 added screens that were not drawn: check your email after sign-up, confirmation link expired, sign in after confirming, the seller’s store page and edit store details.
-- The desktop header links to Stores, but no store list is drawn. Decide what it shows in milestone 3.
+- Milestone 3 added screens that were not drawn: the filter panel, listing preview, the seller’s drafts and the “Are you sure?” step.
 - The page not found screen was not drawn. Milestone 1 added a simple one.
 
 **Still open**

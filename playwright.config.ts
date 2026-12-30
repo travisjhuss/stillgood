@@ -19,7 +19,8 @@ export default defineConfig({
   retries: isCI ? 1 : 0,
   reporter: isCI ? [["github"], ["html", { open: "never" }]] : "list",
   globalSetup: "./src/db/testing/prepare-test-database.ts",
-  use: { baseURL: APP_URL, trace: "on-first-retry" },
+  // A control that never appears fails the test quickly, and names what is missing.
+  use: { baseURL: APP_URL, trace: "on-first-retry", actionTimeout: 10_000 },
   projects: [
     { name: "phone-320", use: { ...devices["Desktop Chrome"], viewport: PHONE } },
     { name: "desktop-1280", use: { ...devices["Desktop Chrome"], viewport: DESKTOP } },
@@ -27,7 +28,8 @@ export default defineConfig({
   // Tests the production build, so run `pnpm build` first.
   webServer: {
     command: `pnpm start --port ${PORT}`,
-    url: APP_URL,
+    // A page that needs no database: Playwright waits for it before globalSetup makes the tables.
+    url: `${APP_URL}/design`,
     reuseExistingServer: false,
     // Fixed values, so tests never use real accounts, secrets or the dev database.
     env: {
@@ -36,6 +38,9 @@ export default defineConfig({
       BETTER_AUTH_SECRET: "only-for-tests-and-not-a-real-secret",
       EMAIL_ALLOWED_RECIPIENT: "seller@example.com",
       RESEND_API_KEY: "",
+      BLOB_READ_WRITE_TOKEN: "",
+      BLOB_STORE_ID: "",
+      TEST_PAYOUTS_CONNECTED: "true",
     },
   },
 });

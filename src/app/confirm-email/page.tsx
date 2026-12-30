@@ -16,17 +16,15 @@ export default async function ConfirmEmailPage({ searchParams }: PageProps<"/con
 
   if (error) {
     return (
-      <PageMain>
+      <PageMain width="narrow">
         <EmailRequest
           kind="confirmation"
           heading={
             <>
               <PageTitle>Link expired</PageTitle>
-              <div className="max-w-xl">
-                <Message variant="error" title="That link no longer works.">
-                  <p>Links last 1 hour. We can email you a new one.</p>
-                </Message>
-              </div>
+              <Message variant="error" title="That link no longer works.">
+                <p>Links last 1 hour. We can email you a new one.</p>
+              </Message>
             </>
           }
         />
@@ -38,12 +36,10 @@ export default async function ConfirmEmailPage({ searchParams }: PageProps<"/con
 
   // The link signs people in only the first time, such as when a mail app opened it already.
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <PageTitle>Almost there</PageTitle>
       <p>Sign in to finish setting up your store.</p>
-      <div className="max-w-xl">
-        <ButtonLink href={ACCOUNT_PATHS.signIn}>Sign in</ButtonLink>
-      </div>
+      <ButtonLink href={ACCOUNT_PATHS.signIn}>Sign in</ButtonLink>
     </PageMain>
   );
 }

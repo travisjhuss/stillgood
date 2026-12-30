@@ -156,6 +156,7 @@ it("never includes the owner or the ship-from address in the public store", asyn
   const form = newStoreForm();
   await send(createStoreAction, form);
   expect(await findPublicStore(createStoreSlug(form.name))).toEqual({
+    id: expect.any(String),
     name: form.name,
     slug: createStoreSlug(form.name),
     bio: form.bio,

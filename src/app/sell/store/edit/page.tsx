@@ -30,7 +30,7 @@ export default async function EditStorePage() {
   };
 
   return (
-    <PageMain>
+    <PageMain width="narrow">
       <PageTitle>Store details</PageTitle>
       <StoreForm store={{ slug: store.slug, values }} />
       <TextLink href={STORE_PATHS.home}>Back to your store</TextLink>

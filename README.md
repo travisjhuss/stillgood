@@ -3,8 +3,10 @@
 A vintage-only resale marketplace with themed seller stores. This is a portfolio
 project in progress, and Stripe runs in test mode only.
 
-**Status:** milestone 2, accounts and store setup. A seller can sign up, confirm their
-email and create a store. The shared colors, type and components are shown at `/design`. See [the build plan](docs/build-plan.md) for what comes next.
+**Status:** milestone 3, listing and browsing. A seller can sign up, create a store and
+publish items with photos. Visitors can search, filter and browse by store. The shared
+colors, type and components are shown at `/design`. See [the build plan](docs/build-plan.md)
+for what comes next.
 
 ## Run it locally
 
@@ -17,6 +19,12 @@ You need Node 24 (`nvm use`), pnpm and a Postgres database, such as a free Neon 
 
 Emails are not sent locally. Each one is saved as a text file in `.emails/`, so open the
 newest file to follow its link.
+
+Photos are saved in `.photos/` unless `BLOB_READ_WRITE_TOKEN` is set. If your database is
+shared with previews, use the token of the preview photo store so both show the same photos.
+
+Publishing needs payouts, which arrive in milestone 6. Until then, set
+`TEST_PAYOUTS_CONNECTED=true` on the server to publish.
 
 ## Run the tests
 
