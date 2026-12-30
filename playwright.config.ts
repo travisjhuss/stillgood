@@ -36,6 +36,9 @@ export default defineConfig({
       BETTER_AUTH_SECRET: "only-for-tests-and-not-a-real-secret",
       EMAIL_ALLOWED_RECIPIENT: "seller@example.com",
       RESEND_API_KEY: "",
+      BLOB_READ_WRITE_TOKEN: "",
+      BLOB_STORE_ID: "",
+      TEST_PAYOUTS_CONNECTED: "true",
     },
   },
 });
