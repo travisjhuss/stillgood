@@ -17,9 +17,9 @@ Sellers can save drafts before payouts are connected, but cannot publish.
 
 ### List an item
 
-1. Add photos first: front and back required, then tag, flaws and extra angles.
+1. Add photos first: front and back required, then tag, flaws and up to four extra angles. Each photo needs a short text description before publishing.
 2. Enter the name and description.
-3. Pick category and era. An “unsure” era is allowed.
+3. Pick category and era, and add the size on the tag if there is one. An “unsure” era is allowed.
 4. Enter measurements, using fields that fit the category (a jacket and jeans differ).
 5. Add brand and materials, each with an “unknown” choice.
 6. Record condition and flaws, or confirm there are none.
@@ -37,7 +37,7 @@ A tag photo is encouraged but optional.
 5. Payment is released after delivery and a short problem window.
 6. Rate the buyer.
 
-**Sold elsewhere:** one tap removes the listing.
+**Sold elsewhere:** the seller removes the listing, after an “Are you sure?” step because it cannot be put back until milestone 8.
 
 **Featured items:** the seller can feature up to three published items. They show one at a time at the top of the store, moved with arrows or a swipe, with no auto-play. A sold or removed item drops out. With one featured item there are no arrows or count, and with none the section is hidden.
 
@@ -46,7 +46,7 @@ A tag photo is encouraged but optional.
 ### Find an item
 
 1. Browse, search and view items without an account. The browse page features one store at a time, rotating weekly.
-2. Filter by category, era, measurements and price.
+2. Filter by category, era and price. Measurements can be filtered once a category is picked, because each category has its own.
 3. Open a listing or visit the seller’s store.
 4. Flag an item as “not vintage” if it looks wrong.
 
