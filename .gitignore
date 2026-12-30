@@ -1,0 +1,13 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and build output
+node_modules/
+.next/
+coverage/
+playwright-report/
+test-results/
+.vercel
+.DS_Store

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store theme</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Rye&family=Sancreek&family=Zilla+Slab&family=Shrikhand&family=Bagel+Fat+One&family=Fraunces&family=Righteous&family=Audiowide&family=Permanent+Marker&family=Rubik+Mono+One&family=Bungee&family=Space+Grotesk&family=Orbitron&family=Comfortaa&family=Silkscreen&family=Pirata+One&family=Cinzel+Decorative&family=EB+Garamond&family=Josefin+Sans&family=Playfair+Display&family=Alfa+Slab+One&family=Special+Elite&family=Rubik+Dirt&family=Anton&family=Pacifico&family=Caveat&family=DM+Sans&family=Courier+Prime&family=Quicksand&display=swap">
+<style>
+body{margin:0}
+svg{max-width:100%}
+a{color:#111111}a:hover{color:#5C5C5C}
+input,select,textarea,button{font:inherit;color:#111111;border-radius:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.solid:focus-visible{outline:3px solid #111111;outline-offset:9px}
+.caps{text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500}
+.f{display:flex;flex-direction:column;font-size:13px;color:#5C5C5C;min-width:0}
+.i{box-sizing:border-box;width:100%;min-height:44px;padding:8px 0;font-size:16px;background:#fff;border:0;border-bottom:1px solid #767676}
+.c{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+.c input{width:18px;height:18px;accent-color:#111111}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:1px solid #111111;text-decoration:none;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500}
+.solid,a.solid,a.solid:hover{background:#111111;color:#fff;box-shadow:6px 6px 0 #15A6A1}
+</style>
+</helmet>
+<div style="width:390px;min-height:1700px;background:#fff;color:#111111;font-family:Jost,sans-serif;font-size:15px;line-height:1.45">
+<header><div style="display:grid;grid-template-columns:minmax(48px,64px) minmax(0,1fr) minmax(48px,64px);align-items:center;padding:8px 20px">
+<a class="caps" href="Browse.dc.html" style="min-height:44px;display:flex;align-items:center;text-decoration:none">Shop</a>
+<a href="Browse.dc.html" style="min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-transform:uppercase;letter-spacing:.34em;font-weight:300;font-size:17px;text-align:center">Stillgood</a>
+<a class="caps" href="Main.dc.html" style="min-height:44px;display:flex;align-items:center;justify-content:flex-end;text-decoration:none">Sell</a></div><svg width="390" height="14" viewBox="0 0 390 14" aria-hidden="true" fill="none" stroke="#15A6A1" stroke-width="4" style="display:block"><path d="M0 1.5H165V5.5H175V9.5H185V13H205V9.5H215V5.5H225V1.5H390"/></svg></header><main style="padding:24px 24px 36px;display:flex;flex-direction:column;gap:24px"><h1 style="margin:0;text-align:left;text-transform:uppercase;letter-spacing:.06em;font-weight:500;font-size:30px;line-height:1.1">Style your store</h1>
+<div style="border:2px solid #111111;background:{{ pb }};color:{{ ink }};font-family:{{ bodyFont }}">
+<div style="background:{{ hb }};color:{{ ht }};padding:22px 16px;text-align:center"><div style="font-family:{{ headFont }};font-size:28px;line-height:1.25">Moonrise<br>Mercantile</div><div style="padding-top:8px;font-size:14px">Suede, denim and odd treasures.</div></div>
+<div aria-hidden="true" style="{{ bandStyle }}"></div>
+<div style="padding:20px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px"><div><div style="{{ frameStyle }}"><svg viewBox="0 0 120 140" style="height:68%" role="img" aria-label="Drawing standing in for a photo of Fringe jacket" fill="#8A8A8A" stroke="#111111" stroke-width="2.5"><path d="M38 22l12-8h20l12 8 18 12-6 52-10-2 2-34-4 70H38l-4-70 2 34-10 2-6-52zM50 14l10 14 10-14M60 28v92M34 92l-3 16m9-14l-2 16m42-18l3 16m-9-14l2 16"/></svg></div><div style="margin-top:12px;font-weight:700">Fringe jacket</div><div>$85</div></div><div><div style="{{ frameStyle }}"><svg viewBox="0 0 120 140" style="height:68%" role="img" aria-label="Drawing standing in for a photo of High-rise denim" fill="#8A8A8A" stroke="#111111" stroke-width="2.5"><path d="M38 14h44l8 108H68l-8-70-8 70H30zM38 24h44M60 24v28M40 24c0 10 6 14 14 14M80 24c0 10-6 14-14 14"/></svg></div><div style="margin-top:12px;font-weight:700">High-rise denim</div><div>$48</div></div></div></div>
+<p role="status" style="margin:-8px 0 0;font-size:13px;color:#5C5C5C">{{ summary }}</p>
+<div role="group" aria-label="Era"><div style="font-weight:500;padding-bottom:10px">Era</div><div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ eras }}" as="e" hint-placeholder-count="3"><button type="button" aria-pressed="{{ e.on }}" onClick="{{ e.pick }}" style="min-height:44px;padding:6px 14px;background:#fff;cursor:pointer;border:{{ e.border }};display:flex;align-items:center;gap:8px"><span style="font-family:{{ e.font }}">{{ e.label }}</span></button></sc-for></div></div><button type="button" aria-pressed="{{ custom }}" onClick="{{ useOwn }}" style="min-height:48px;background:#fff;cursor:pointer;border:{{ ownBorder }}">{{ ownLabel }}</button>
+<sc-if value="{{ preset }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Colors"><div style="font-weight:500;padding-bottom:10px">Colors</div><div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ colors }}" as="q" hint-placeholder-count="3"><button type="button" aria-pressed="{{ q.on }}" onClick="{{ q.pick }}" style="min-height:44px;padding:6px 14px;background:#fff;cursor:pointer;border:{{ q.border }};display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="width:22px;height:22px;border:1px solid #111111;background:{{ q.swatch }}"></span><span style="font-family:{{ q.font }}">{{ q.label }}</span></button></sc-for></div></div><div role="group" aria-label="Store name font"><div style="font-weight:500;padding-bottom:10px">Store name font</div><div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ fonts }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="min-height:44px;padding:6px 14px;background:#fff;cursor:pointer;border:{{ f.border }};display:flex;align-items:center;gap:8px"><span style="font-family:{{ f.font }}">{{ f.label }}</span></button></sc-for></div></div>
+</sc-if>
+<sc-if value="{{ custom }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px">
+<label style="display:flex;justify-content:space-between;align-items:center;min-height:48px">Primary color<input type="color" value="{{ primary }}" onChange="{{ setPrimary }}" style="width:72px;height:44px"></label>
+<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" checked="{{ two }}" onChange="{{ toggleTwo }}" style="width:20px;height:20px">Add a secondary accent color</label>
+<sc-if value="{{ two }}" hint-placeholder-val="{{ true }}"><label style="display:flex;justify-content:space-between;align-items:center;min-height:48px">Secondary color<input type="color" value="{{ secondary }}" onChange="{{ setSecondary }}" style="width:72px;height:44px"></label></sc-if>
+<div role="group" aria-label="Store name font"><div style="font-weight:500;padding-bottom:10px">Store name font</div><div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ fonts }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="min-height:44px;padding:6px 14px;background:#fff;cursor:pointer;border:{{ f.border }};display:flex;align-items:center;gap:8px"><span style="font-family:{{ f.font }}">{{ f.label }}</span></button></sc-for></div></div>
+</div></sc-if>
+<label class="f">Logo, optional<input class="i" type="file" accept="image/*"></label>
+<a class="btn solid" href="Payouts.dc.html">Save and continue</a></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1700}}'>
+class Component extends DCLogic {
+state={era:0,pal:0,font:0,own:false,primary:'#1F5C73',secondary:'#E4A11B',two:true};
+renderVals(){
+const T=[{"name": "Western", "pals": [{"n": "Saddle", "hb": "#4A2416", "ht": "#F6E3C1", "pb": "#F6E9D2", "ink": "#2E1A10", "acc": "#A4431F"}, {"n": "Denim", "hb": "#1F3552", "ht": "#F3E7CF", "pb": "#F1ECE0", "ink": "#16243A", "acc": "#A23B2A"}, {"n": "Black hat", "hb": "#15110F", "ht": "#E8C27A", "pb": "#EFE6D8", "ink": "#15110F", "acc": "#8A5A1E"}], "fonts": ["Rye", "Sancreek", "Zilla Slab"], "body": "Zilla Slab", "radius": "0", "frame": "border:4px double {ink}", "band": "height:12px;background:repeating-linear-gradient(135deg,{acc} 0 8px,{ht} 8px 14px,{hb} 14px 22px)"}, {"name": "70s", "pals": [{"n": "Rust", "hb": "#8A3B12", "ht": "#FFF1D6", "pb": "#FBE8C8", "ink": "#3A2008", "acc": "#C9721C"}, {"n": "Avocado", "hb": "#4F551A", "ht": "#FBF0CC", "pb": "#F5ECC9", "ink": "#2B2E0C", "acc": "#C96A1B"}, {"n": "Disco plum", "hb": "#4E1F47", "ht": "#FFD9A0", "pb": "#FBEADF", "ink": "#35122F", "acc": "#D2572B"}], "fonts": ["Shrikhand", "Bagel Fat One", "Fraunces"], "body": "DM Sans", "radius": "90px 90px 14px 14px", "frame": "border:3px solid {hb}", "band": "height:21px;background:linear-gradient({acc} 0 33%,{ht} 33% 66%,{hb} 66%)"}, {"name": "80s", "pals": [{"n": "Neon", "hb": "#1B1140", "ht": "#7CF9FF", "pb": "#FFFFFF", "ink": "#1B1140", "acc": "#FF2E97"}, {"n": "Arcade", "hb": "#101010", "ht": "#FFE600", "pb": "#F4F4F4", "ink": "#101010", "acc": "#7A3CFF"}, {"n": "Miami", "hb": "#0B4F5C", "ht": "#FFD1E8", "pb": "#FFF4F9", "ink": "#0B3A44", "acc": "#FF5C8A"}], "fonts": ["Righteous", "Audiowide", "Permanent Marker"], "body": "Jost", "radius": "0", "frame": "border:2px solid {ink};box-shadow:7px 7px 0 {acc}", "band": "height:10px;background:repeating-linear-gradient(90deg,{acc} 0 24px,{hb} 24px 30px,{ht} 30px 54px,{hb} 54px 60px)"}, {"name": "90s", "pals": [{"n": "Mall green", "hb": "#1F4E46", "ht": "#FFFFFF", "pb": "#F1EDE4", "ink": "#1E1E1E", "acc": "#6B2D5C"}, {"n": "Primary", "hb": "#1D3A8F", "ht": "#FFE14D", "pb": "#FFFFFF", "ink": "#14142B", "acc": "#D62828"}, {"n": "Slip dress", "hb": "#3B3040", "ht": "#F2E9E4", "pb": "#EFE9E6", "ink": "#2A222E", "acc": "#8C6A7E"}], "fonts": ["Rubik Mono One", "Bungee", "Space Grotesk"], "body": "Space Grotesk", "radius": "4px", "frame": "border:6px solid {acc}", "band": "height:16px;background:repeating-conic-gradient({ink} 0 25%,{pb} 0 50%) 0 0/16px 16px"}, {"name": "Y2K", "pals": [{"n": "Baby blue", "hb": "#C9D7FF", "ht": "#1A1F5C", "pb": "#F4F6FF", "ink": "#1A1F5C", "acc": "#D946C4"}, {"n": "Lime", "hb": "#D7F75B", "ht": "#1E2A10", "pb": "#FBFFE9", "ink": "#1E2A10", "acc": "#FF4FA3"}, {"n": "Silver", "hb": "#D9DCE3", "ht": "#15171F", "pb": "#F5F6F8", "ink": "#15171F", "acc": "#2F6BFF"}], "fonts": ["Orbitron", "Comfortaa", "Silkscreen"], "body": "Space Grotesk", "radius": "28px", "frame": "border:3px solid {ink};box-shadow:0 0 0 4px {hb}", "band": "height:16px;background:radial-gradient(circle,{acc} 5px,transparent 6px) 0 0/20px 16px"}, {"name": "Goth", "pals": [{"n": "Oxblood", "hb": "#0D0B10", "ht": "#E9E2EF", "pb": "#17131C", "ink": "#E9E2EF", "acc": "#8E1B3A"}, {"n": "Violet", "hb": "#1B1029", "ht": "#D9C8FF", "pb": "#120C1B", "ink": "#EDE6FA", "acc": "#6B3FA0"}, {"n": "Bone", "hb": "#111111", "ht": "#EDE6D6", "pb": "#EDE6D6", "ink": "#171411", "acc": "#5A0F1C"}], "fonts": ["Pirata One", "Cinzel Decorative", "EB Garamond"], "body": "EB Garamond", "radius": "50% 50% 0 0 / 34% 34% 0 0", "frame": "border:1px solid {ink};outline:3px double {acc};outline-offset:3px", "band": "height:14px;background:repeating-linear-gradient(90deg,{acc} 0 2px,transparent 2px 10px)"}, {"name": "Desert", "pals": [{"n": "Terracotta", "hb": "#9A4A32", "ht": "#FFF4E6", "pb": "#F3E3CF", "ink": "#40241A", "acc": "#5F7A61"}, {"n": "Dusk", "hb": "#4A3458", "ht": "#FFDCC2", "pb": "#F8E6DC", "ink": "#33213F", "acc": "#C4623F"}, {"n": "Sage", "hb": "#C9D3C0", "ht": "#26301F", "pb": "#F4F1E8", "ink": "#26301F", "acc": "#B5653B"}], "fonts": ["Josefin Sans", "Playfair Display", "Alfa Slab One"], "body": "Josefin Sans", "radius": "999px 999px 4px 4px", "frame": "border:2px solid {acc}", "band": "height:26px;background:radial-gradient(circle at 50% 100%,{acc} 0 20px,transparent 21px) 0 0/48px 26px"}, {"name": "Grunge", "pals": [{"n": "Flannel", "hb": "#3A1E1E", "ht": "#E8E0D0", "pb": "#D9D4C7", "ink": "#1C1A17", "acc": "#7A2E2E"}, {"n": "Garage", "hb": "#23261F", "ht": "#D6DEC2", "pb": "#CFCFC4", "ink": "#181A15", "acc": "#59612F"}, {"n": "Xerox", "hb": "#111111", "ht": "#FFFFFF", "pb": "#DCDCDC", "ink": "#111111", "acc": "#555555"}], "fonts": ["Special Elite", "Rubik Dirt", "Anton"], "body": "Courier Prime", "radius": "0", "frame": "border:3px solid {ink};transform:rotate(-1.5deg)", "band": "height:18px;background:repeating-linear-gradient(90deg,{acc}88 0 12px,transparent 12px 30px),repeating-linear-gradient(0deg,{hb} 0 6px,{acc} 6px 9px)"}, {"name": "Sweetheart", "pals": [{"n": "Blush", "hb": "#F9D3DF", "ht": "#5A1E3A", "pb": "#FFF5F8", "ink": "#4A1B31", "acc": "#C2487A"}, {"n": "Lavender", "hb": "#DCD0F5", "ht": "#2F2057", "pb": "#F8F5FF", "ink": "#2F2057", "acc": "#7B55C7"}, {"n": "Cardigan", "hb": "#EFE6DA", "ht": "#4A2F27", "pb": "#FBF8F3", "ink": "#3D2A24", "acc": "#A8323E"}], "fonts": ["Pacifico", "Caveat", "Playfair Display"], "body": "Quicksand", "radius": "18px", "frame": "border:2px dashed {acc}", "band": "height:18px;background:radial-gradient(circle,{acc} 6px,transparent 7px) 0 0/18px 18px"}];
+const s=this.state;
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)).reduce((a,c,i)=>a+c*[0.2126,0.7152,0.0722][i],0);
+const textOn=h=>(1.05/(lum(h)+0.05))>=((lum(h)+0.05)/0.05)?'#FFFFFF':'#000000';
+const tint=h=>'#'+[1,3,5].map(i=>Math.round(255-(255-parseInt(h.slice(i,i+2),16))*0.07).toString(16).padStart(2,'0')).join('');
+const mine={name:'Your own',pals:[],body:'Jost',radius:'0',frame:'border:3px solid {acc}',band:'height:10px;background:{acc}',fonts:['Jost','Playfair Display','Fraunces','Josefin Sans','Anton','Righteous','Shrikhand','Rye','Pirata One','Special Elite','Pacifico','Space Grotesk']};
+const t=s.own?mine:T[s.era];
+const p=s.own?{n:'your',hb:s.primary,ht:textOn(s.primary),pb:tint(s.primary),ink:'#111111',acc:s.two?s.secondary:s.primary}:t.pals[s.pal];
+const fi=s.font;
+const fill=x=>x.replace(/\{(\w+)\}/g,(m,k)=>p[k]);
+const q=f=>"'"+f+"', sans-serif";
+const mark=on=>on?'3px solid #111111':'1px solid #767676';
+return {
+hb:p.hb,ht:p.ht,pb:p.pb,ink:p.ink,bodyFont:q(t.body),headFont:q(t.fonts[fi]),
+custom:s.own,preset:!s.own,two:s.two,primary:s.primary,secondary:s.secondary,ownLabel:(s.own?'\u2713 ':'')+'Use my own colors and font',ownBorder:mark(s.own),
+useOwn:()=>this.setState({own:true,font:0}),
+setPrimary:e=>this.setState({primary:e.target.value}),
+setSecondary:e=>this.setState({secondary:e.target.value}),
+toggleTwo:e=>this.setState({two:e.target.checked}),
+bandStyle:fill(t.band),
+frameStyle:'box-sizing:border-box;height:150px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;border-radius:'+t.radius+';'+fill(t.frame),
+summary:s.own?'Your colors with '+t.fonts[fi]+'. Header text is set to '+(p.ht==='#FFFFFF'?'white':'black')+' so it stays readable.':t.name+', '+p.n+' colors, '+t.fonts[fi]+'. Main text passes the contrast check.',
+eras:T.map((x,i)=>({label:(!s.own&&i===s.era?'\u2713 ':'')+x.name,on:!s.own&&i===s.era,border:mark(!s.own&&i===s.era),font:'Jost, sans-serif',pick:()=>this.setState({own:false,era:i,pal:0,font:0})})),
+colors:t.pals.map((x,i)=>({label:(i===s.pal?'\u2713 ':'')+x.n,swatch:'linear-gradient(90deg,'+x.hb+' 0 50%,'+x.acc+' 50%)',on:i===s.pal,border:mark(i===s.pal),font:'Jost, sans-serif',pick:()=>this.setState({pal:i})})),
+fonts:t.fonts.map((x,i)=>({label:(i===s.font?'\u2713 ':'')+x,on:i===s.font,border:mark(i===s.font),font:q(x),pick:()=>this.setState({font:i})}))
+};}
+}
+</script>
+</body>
+</html>

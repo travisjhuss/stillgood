@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>List an item</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<style>
+body{margin:0}
+svg{max-width:100%}
+a{color:#111111}a:hover{color:#5C5C5C}
+input,select,textarea,button{font:inherit;color:#111111;border-radius:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.solid:focus-visible{outline:3px solid #111111;outline-offset:9px}
+.caps{text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500}
+.f{display:flex;flex-direction:column;font-size:13px;color:#5C5C5C;min-width:0}
+.i{box-sizing:border-box;width:100%;min-height:44px;padding:8px 0;font-size:16px;background:#fff;border:0;border-bottom:1px solid #767676}
+.c{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+.c input{width:18px;height:18px;accent-color:#111111}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:1px solid #111111;text-decoration:none;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500}
+.solid,a.solid,a.solid:hover{background:#111111;color:#fff;box-shadow:6px 6px 0 #15A6A1}
+</style>
+</helmet>
+<div style="width:390px;min-height:1820px;background:#fff;color:#111111;font-family:Jost,sans-serif;font-size:15px;line-height:1.45">
+<header><div style="display:grid;grid-template-columns:minmax(48px,64px) minmax(0,1fr) minmax(48px,64px);align-items:center;padding:8px 20px">
+<a class="caps" href="Browse.dc.html" style="min-height:44px;display:flex;align-items:center;text-decoration:none">Shop</a>
+<a href="Browse.dc.html" style="min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-transform:uppercase;letter-spacing:.34em;font-weight:300;font-size:17px;text-align:center">Stillgood</a>
+<a class="caps" href="Main.dc.html" style="min-height:44px;display:flex;align-items:center;justify-content:flex-end;text-decoration:none">Sell</a></div><svg width="390" height="14" viewBox="0 0 390 14" aria-hidden="true" fill="none" stroke="#15A6A1" stroke-width="4" style="display:block"><path d="M0 1.5H165V5.5H175V9.5H185V13H205V9.5H215V5.5H225V1.5H390"/></svg></header><main style="padding:28px 24px;display:flex;flex-direction:column;gap:36px">
+<h1 style="margin:0;text-align:left;text-transform:uppercase;letter-spacing:.06em;font-weight:500;font-size:30px;line-height:1.1">New listing</h1>
+<section><h2 style="margin:0 0 16px;display:flex;align-items:center;gap:12px" class="caps"><span aria-hidden="true" style="background:#F4A6B8;padding:3px 8px;min-width:18px;text-align:center">I</span>Photos<span aria-hidden="true" style="flex:1;border-top:2px solid #111111"></span></h2><div class="g2" style="gap:8px"><button type="button" style="height:200px;background:#F4F4F4;border:2px solid #111111;box-shadow:5px 5px 0 #C4155A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:4px"><span aria-hidden="true" style="font-size:24px;font-weight:300">+</span><span>Front</span><span style="font-size:12px;color:#5C5C5C">Required</span></button><button type="button" style="height:200px;background:#F4F4F4;border:2px solid #111111;box-shadow:5px 5px 0 #0E7C7B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:4px"><span aria-hidden="true" style="font-size:24px;font-weight:300">+</span><span>Back</span><span style="font-size:12px;color:#5C5C5C">Required</span></button><button type="button" style="height:88px;background:#F4F4F4;border:2px solid #111111;box-shadow:5px 5px 0 #7E6BB5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:4px"><span aria-hidden="true" style="font-size:24px;font-weight:300">+</span><span>Tag</span><span style="font-size:12px;color:#5C5C5C">Optional</span></button><button type="button" style="height:88px;background:#F4F4F4;border:2px solid #111111;box-shadow:5px 5px 0 #F4A6B8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:4px"><span aria-hidden="true" style="font-size:24px;font-weight:300">+</span><span>Flaws</span><span style="font-size:12px;color:#5C5C5C">Optional</span></button></div></section>
+<section style="display:flex;flex-direction:column;gap:14px"><h2 style="margin:0 0 16px;display:flex;align-items:center;gap:12px" class="caps"><span aria-hidden="true" style="background:#F4A6B8;padding:3px 8px;min-width:18px;text-align:center">II</span>The piece<span aria-hidden="true" style="flex:1;border-top:2px solid #111111"></span></h2><label class="f">Name<input class="i" value="1970s suede fringe jacket" ></label>
+<label class="f">Description<textarea class="i" rows="2">Tan suede, snap front, long back fringe.</textarea></label>
+<div class="g2"><label class="f">Category<select class="i"><option>Jackets</option><option>Jeans</option><option>Dresses</option></select></label><label class="f">Era<select class="i"><option>1970s</option><option>1980s</option><option>Unsure</option></select></label><label class="f">Brand<input class="i" value="" ></label><label class="f">Materials<input class="i" value="Suede" ></label></div>
+<div class="g2" style="gap:0 20px"><label class="c"><input type="checkbox" checked>Brand unknown</label><label class="c"><input type="checkbox">Fabric unknown</label></div></section>
+<section><h2 style="margin:0 0 16px;display:flex;align-items:center;gap:12px" class="caps"><span aria-hidden="true" style="background:#F4A6B8;padding:3px 8px;min-width:18px;text-align:center">III</span>Measurements, inches<span aria-hidden="true" style="flex:1;border-top:2px solid #111111"></span></h2><div class="g2"><label class="f">Pit to pit<input class="i" value="20" inputmode="decimal"></label><label class="f">Shoulders<input class="i" value="17" inputmode="decimal"></label><label class="f">Sleeve<input class="i" value="24" inputmode="decimal"></label><label class="f">Length<input class="i" value="27" inputmode="decimal"></label></div></section>
+<section style="display:flex;flex-direction:column;gap:14px"><h2 style="margin:0 0 16px;display:flex;align-items:center;gap:12px" class="caps"><span aria-hidden="true" style="background:#F4A6B8;padding:3px 8px;min-width:18px;text-align:center">IV</span>Condition<span aria-hidden="true" style="flex:1;border-top:2px solid #111111"></span></h2><label class="f">Overall<select class="i"><option>Good</option><option>Excellent</option><option>Fair</option></select></label><label class="f">Flaws<input class="i" value="Light darkening at the cuffs" ></label><label class="c"><input type="checkbox">No flaws</label></section>
+<section><h2 style="margin:0 0 16px;display:flex;align-items:center;gap:12px" class="caps"><span aria-hidden="true" style="background:#F4A6B8;padding:3px 8px;min-width:18px;text-align:center">V</span>Price and parcel<span aria-hidden="true" style="flex:1;border-top:2px solid #111111"></span></h2><div class="g2"><label class="f">Price, USD<input class="i" value="85" inputmode="decimal"></label><label class="f">Weight, lb<input class="i" value="3" inputmode="decimal"></label></div></section>
+<div style="display:flex;flex-direction:column;gap:8px"><button type="button" class="btn solid">Preview</button><button type="button" class="btn" style="background:#fff">Save draft</button></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1820}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

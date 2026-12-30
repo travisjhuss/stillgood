@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4d. Time added</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<style>
+body{margin:0}
+svg{max-width:100%}
+a{color:#111111}a:hover{color:#5C5C5C}
+input,select,textarea,button{font:inherit;color:#111111;border-radius:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.solid:focus-visible{outline:3px solid #111111;outline-offset:9px}
+.caps{text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500}
+.f{display:flex;flex-direction:column;font-size:13px;color:#5C5C5C;min-width:0}
+.i{box-sizing:border-box;width:100%;min-height:44px;padding:8px 0;font-size:16px;background:#fff;border:0;border-bottom:1px solid #767676}
+.c{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+.c input{width:18px;height:18px;accent-color:#111111}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:1px solid #111111;text-decoration:none;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500}
+.solid,a.solid,a.solid:hover{background:#111111;color:#fff;box-shadow:6px 6px 0 #15A6A1}
+</style>
+</helmet>
+<div style="width:390px;min-height:1800px;background:#fff;color:#111111;font-family:Jost,sans-serif;font-size:15px;line-height:1.45">
+<header><div style="display:grid;grid-template-columns:minmax(48px,64px) minmax(0,1fr) minmax(48px,64px);align-items:center;padding:8px 20px">
+<a class="caps" href="Browse.dc.html" style="min-height:44px;display:flex;align-items:center;text-decoration:none">Shop</a>
+<a href="Browse.dc.html" style="min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-transform:uppercase;letter-spacing:.34em;font-weight:300;font-size:17px;text-align:center">Stillgood</a>
+<a class="caps" href="Main.dc.html" style="min-height:44px;display:flex;align-items:center;justify-content:flex-end;text-decoration:none">Sell</a></div><svg width="390" height="14" viewBox="0 0 390 14" aria-hidden="true" fill="none" stroke="#15A6A1" stroke-width="4" style="display:block"><path d="M0 1.5H165V5.5H175V9.5H185V13H205V9.5H215V5.5H225V1.5H390"/></svg></header><main style="padding:28px 24px 36px;display:flex;flex-direction:column;gap:32px">
+<h1 style="margin:0;text-align:left;text-transform:uppercase;letter-spacing:.06em;font-weight:500;font-size:30px;line-height:1.1">Checkout</h1>
+<div style="margin:-12px 0 0;background:#F4A6B8;border:2px solid #111111;box-shadow:6px 6px 0 #0E7C7B;padding:12px 14px"><div role="status"><strong style="font-weight:500">10 more minutes added.</strong></div><p style="margin:4px 0 0"><span>11:58 left.</span> This was your one extension.</p></div>
+<p style="margin:-16px 0 0;font-size:13px;color:#5C5C5C">Every field is required unless marked optional.</p>
+<section style="display:flex;gap:20px;align-items:center">
+<div style="width:96px;flex:none"><div style="box-sizing:border-box;border:2px solid #111111;box-shadow:7px 7px 0 #0E7C7B;background:#F4F4F4;height:120px;width:100%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 120 140" style="height:72%;max-width:80%" role="img" aria-label="Drawing standing in for the jacket photo" fill="#C4155A" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"><path d="M38 22l12-8h20l12 8 18 12-6 52-10-2 2-34-4 70H38l-4-70 2 34-10 2-6-52zM50 14l10 14 10-14M60 28v92M34 92l-3 16m9-14l-2 16m42-18l3 16m-9-14l2 16"/></svg></div></div>
+<div><div style="text-transform:uppercase;letter-spacing:.06em;font-weight:500;font-size:13px">Suede fringe jacket</div><div style="font-size:13px;color:#5C5C5C">1970s · Good · 20 in pit to pit</div><div style="font-size:13px;color:#5C5C5C">From Moonrise Mercantile</div><a href="Item.dc.html" style="font-size:13px;display:inline-flex;align-items:center;min-height:44px">Back to item</a></div></section>
+<section style="display:flex;flex-direction:column;gap:14px"><h2 style="margin:0 0 16px;display:flex;align-items:center;gap:12px" class="caps"><span aria-hidden="true" style="background:#F4A6B8;padding:3px 8px;min-width:18px;text-align:center">I</span>Contact<span aria-hidden="true" style="flex:1;border-top:2px solid #111111"></span></h2>
+<label class="f">Email<input class="i" required type="email" autocomplete="email" aria-describedby="eh"></label><p id="eh" style="margin:0;font-size:13px;color:#5C5C5C">No account needed. We email your receipt and a private order link.</p>
+<a href="SignIn.dc.html" style="font-size:13px;display:inline-flex;align-items:center;min-height:44px">Have an account? Sign in</a></section>
+<section style="display:flex;flex-direction:column;gap:14px"><h2 style="margin:0 0 16px;display:flex;align-items:center;gap:12px" class="caps"><span aria-hidden="true" style="background:#F4A6B8;padding:3px 8px;min-width:18px;text-align:center">II</span>Ship to<span aria-hidden="true" style="flex:1;border-top:2px solid #111111"></span></h2>
+<label class="f">Full name<input class="i" required autocomplete="name"></label><label class="f">Street address<input class="i" required autocomplete="address-line1"></label><label class="f">Apartment, optional<input class="i" autocomplete="address-line2"></label>
+<label class="f">City<input class="i" required autocomplete="address-level2"></label><div class="g2"><label class="f">State<input class="i" required autocomplete="address-level1"></label><label class="f">ZIP code<input class="i" required inputmode="numeric" autocomplete="postal-code"></label></div></section>
+<section style="display:flex;flex-direction:column;gap:14px"><h2 style="margin:0 0 16px;display:flex;align-items:center;gap:12px" class="caps"><span aria-hidden="true" style="background:#F4A6B8;padding:3px 8px;min-width:18px;text-align:center">III</span>Payment<span aria-hidden="true" style="flex:1;border-top:2px solid #111111"></span></h2>
+<div role="group" aria-label="Card details, provided by Stripe" style="border:2px solid #111111;box-shadow:6px 6px 0 #15A6A1;padding:4px 14px 14px;display:flex;flex-direction:column;gap:14px"><label class="f">Card number<input class="i" inputmode="numeric" value="4242 4242 4242 4242"></label><div class="g2"><label class="f">Expires, MM/YY<input class="i" inputmode="numeric"></label><label class="f">Security code<input class="i" inputmode="numeric"></label></div></div>
+<p style="margin:0;font-size:13px;color:#5C5C5C">Card fields come from Stripe. Test mode, no real money moves.</p></section>
+<section><h2 style="margin:0 0 16px;display:flex;align-items:center;gap:12px" class="caps"><span aria-hidden="true" style="background:#F4A6B8;padding:3px 8px;min-width:18px;text-align:center">IV</span>Total<span aria-hidden="true" style="flex:1;border-top:2px solid #111111"></span></h2><dl style="margin:0"><div style="display:flex;justify-content:space-between;padding:8px 0;"><dt>Item</dt><dd style="margin:0">$85.00</dd></div><div style="display:flex;justify-content:space-between;padding:8px 0;"><dt>Shipping, example</dt><dd style="margin:0">$9.50</dd></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #111111;margin-top:6px;font-size:20px;font-weight:500"><dt>Total</dt><dd style="margin:0">$94.50</dd></div></dl></section>
+<div style="display:flex;flex-direction:column;gap:16px">
+<button type="button" class="btn solid">Pay $94.50</button>
+<p style="margin:0;font-size:13px;color:#5C5C5C">The seller is paid after delivery. No returns for fit or change of mind. If it is not as described or never arrives, it can be refunded after review.</p></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+# Stillgood build plan
+
+Dec 28, 2026 · @Travis
+
+## How to use this with Claude Code
+
+This plan is a reference, not a single prompt. Build one milestone at a time and check it works before starting the next.
+
+1. Copy this plan into the repo as `docs/build-plan.md`, with the user flows and data model beside it.
+2. Put the short rules below into `CLAUDE.md`, which Claude Code reads at the start of each session.
+3. Start each milestone in a fresh session, and ask for a plan before any code.
+4. Read the changes yourself and ask why. You need to be able to explain them in an interview.
+
+A starting prompt for any milestone:
+
+> Read docs/build-plan.md, docs/user-flows.md and docs/data-model.md. We are on milestone \[number\]. Propose a plan, list anything unclear, and wait for my OK before writing code.
+
+## What version 1 includes
+
+- **Sellers:** sign up, set up a store, style it, list items, feature up to three of them, connect payouts, ship with a QR code.
+- **Buyers:** browse, search and filter, check out as a guest, hold an item, track an order, report a problem, review.
+- **Admin:** decide problem reports, handle flags, block an email.
+- **Store presets:** Western, Desert, Y2K, Goth and Grunge, plus the seller’s own colors and a font from a set list.
+- **Payments:** Stripe test mode only.
+
+**Fast follows:** 70s, 80s, 90s and Sweetheart presets.
+
+**Not in version 1:** offers, returns for fit or change of mind, cross-listing, font uploads.
+
+## Stack
+
+Accepted December 28, with no changes.
+
+| Part | Choice | Why |
+| --- | --- | --- |
+| App | Next.js and TypeScript | One codebase for pages and server, and a strong front-end story |
+| Styling | Tailwind with CSS variables | Store themes become a set of variable values |
+| Database | Postgres on Neon, with Drizzle | Matches the data model, and the queries stay close to SQL |
+| Sign-in | Better Auth | Recommended for new projects by the Auth.js team |
+| Images | Object storage, chosen at milestone 3 | Neon holds the database only, so photos need their own storage |
+| Payments | Stripe Connect, separate charges and transfers | Holds money until delivery |
+| Shipping | Shippo or EasyPost, chosen at milestone 6 | QR codes for the post office |
+| Email | A transactional email service, chosen at milestone 2 | Verification, receipts, order links |
+| Hosting | Vercel | Simple deploys and previews |
+| Tests | Vitest, Playwright and axe | Logic, main flows and accessibility |
+
+Vercel’s free Hobby plan is for non-commercial use and runs scheduled jobs once a day at most. That is fine for a demo. So check hold and review expiry when the page or record is read, and use a daily job for payout release and missed ship dates. Running it for real would mean a paid plan.
+
+## Milestones
+
+Each one ends with something deployed that you can click through.
+
+| # | Milestone | Done when |
+| --- | --- | --- |
+| 0 | Setup: public GitHub repo, Neon database, deploy, automated tests | A blank page is live and tests run on every push |
+| 1 | Design basics: colors, type, header, buttons, fields, messages | A sample page matches the wireframes and passes axe |
+| 2 | Accounts and store setup | A seller can sign up, verify email and create a store |
+| 3 | Listing and browsing | A seller publishes an item and a visitor can find it |
+| 4 | Store themes | All five presets and custom colors work with readable text, and featured items show at the top of the store |
+| 5 | Checkout and hold | A guest pays with a test card, and two buyers cannot get the same item |
+| 6 | Payouts, shipping and tracking | A seller connects Stripe and gets a QR code, and the order updates |
+| 7 | Release, problems and admin | Money is released or refunded in every case in the user flows |
+| 8 | Reviews, follows, flags and blocked emails | Reviews stay hidden until both submit or 7 days pass |
+| 9 | Finish: empty and error states, demo data, manual accessibility pass, README | A stranger can try it without help |
+
+Themes come early, at milestone 4, so you have something worth showing before payments are built. Sellers need payouts connected to publish, so until milestone 6 use a test-only switch that treats a store as connected.
+
+## Rules for every milestone
+
+These go in `CLAUDE.md`.
+
+- Meet WCAG 2.2 AA: keyboard use, visible focus, labels, contrast, 44px touch targets, reduced motion, no meaning by color alone.
+- Design for phones first and make every page responsive up to desktop. Check at 320px and 1280px wide.
+- Store money in whole cents. Never store card or bank details.
+- Check permissions on the server for every action.
+- Keep secret keys out of the repo. Use Stripe test keys only.
+- Write a test for each rule about money, holds or permissions.
+- Make small commits, and explain any new library before adding it.
+- Follow the visual guidelines. The art deco rules apply to the marketplace, not to seller stores.
+- Put each file in the folder for its role and feature, with clear names. Never use a catch-all folder.
+- Reuse what exists first. Make a component or function reusable when it repeats or has its own job.
+- Comment the why, and give exported functions and components a short doc comment.
+
+## Gaps and open choices
+
+**Screens**
+
+- Admin, sign-in, password reset and contact support are now in the wireframes. Desktop layouts are drawn for browse, item, store, checkout and seller sales. Tablet widths are not drawn.
+- Support messages need somewhere to go. Proposed: email them to you (milestone 7).
+- Not drawn: restoring a removed listing (milestone 8).
+
+**Still open**
+
+- Stillgood’s trademark and domain are unchecked.

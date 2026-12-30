@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grunge store preset</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Special+Elite&family=Courier+Prime&display=swap">
+<style>
+body{margin:0}
+svg{max-width:100%}
+a{color:#111111}a:hover{color:#5C5C5C}
+input,select,textarea,button{font:inherit;color:#111111;border-radius:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.solid:focus-visible{outline:3px solid #111111;outline-offset:9px}
+.caps{text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500}
+.f{display:flex;flex-direction:column;font-size:13px;color:#5C5C5C;min-width:0}
+.i{box-sizing:border-box;width:100%;min-height:44px;padding:8px 0;font-size:16px;background:#fff;border:0;border-bottom:1px solid #767676}
+.c{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+.c input{width:18px;height:18px;accent-color:#111111}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:1px solid #111111;text-decoration:none;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:500}
+.solid,a.solid,a.solid:hover{background:#111111;color:#fff;box-shadow:6px 6px 0 #15A6A1}
+</style>
+</helmet>
+<div style="width:390px;min-height:1465px;background:#fff;color:#111111;font-family:Jost,sans-serif;font-size:15px;line-height:1.45">
+<div style="background:#D9D4C7;color:#1C1A17;font-family:'Courier Prime',sans-serif;min-height:1465px">
+<header style="background:#3A1E1E;color:#E8E0D0;padding:22px 24px 26px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center"><div style="align-self:flex-start;font-size:13px">Back</div>
+<h1 style="margin:0;font-family:'Special Elite',serif;font-weight:400;font-size:38px;line-height:1.2">Moonrise<br>Mercantile</h1><div>Suede, denim and odd treasures.</div>
+<button type="button" style="min-height:44px;width:160px;background:transparent;color:#E8E0D0;border:2px solid #E8E0D0;font:inherit">Follow</button></header>
+<section aria-label="Featured items" style="background:#3A1E1E;color:#E8E0D0;padding:0 24px 24px;text-align:center"><div style="display:flex;flex-direction:column;align-items:center;gap:16px"><h2 style="margin:0;font:500 13px/1.4 'Courier Prime',serif;text-transform:uppercase;letter-spacing:.22em">Featured</h2><div style="width:100%;box-sizing:border-box;padding:0 12px"><div onPointerDown="{{ down }}" onPointerUp="{{ up }}" style="touch-action:pan-y;user-select:none;min-width:0;width:100%"><sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}"><a href="Item.dc.html" draggable="false" onClick="{{ click }}" aria-label="Fringe jacket, $85" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:330px;background:#F4F4F4;border-radius:0;border:3px solid #E8E0D0;transform:rotate(-1.5deg)"><svg viewBox="0 0 120 140" style="height:70%;max-width:80%;pointer-events:none" aria-hidden="true" fill="#7A2E2E" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"><path d="M38 22l12-8h20l12 8 18 12-6 52-10-2 2-34-4 70H38l-4-70 2 34-10 2-6-52zM50 14l10 14 10-14M60 28v92M34 92l-3 16m9-14l-2 16m42-18l3 16m-9-14l2 16"/></svg></a></sc-if><sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><a href="Item.dc.html" draggable="false" onClick="{{ click }}" aria-label="High-rise denim, $48" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:330px;background:#F4F4F4;border-radius:0;border:3px solid #E8E0D0;transform:rotate(-1.5deg)"><svg viewBox="0 0 120 140" style="height:70%;max-width:80%;pointer-events:none" aria-hidden="true" fill="#7A2E2E" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"><path d="M38 14h44l8 108H68l-8-70-8 70H30zM38 24h44M60 24v28M40 24c0 10 6 14 14 14M80 24c0 10-6 14-14 14"/></svg></a></sc-if><sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><a href="Item.dc.html" draggable="false" onClick="{{ click }}" aria-label="Car coat, $120" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:330px;background:#F4F4F4;border-radius:0;border:3px solid #E8E0D0;transform:rotate(-1.5deg)"><svg viewBox="0 0 120 140" style="height:70%;max-width:80%;pointer-events:none" aria-hidden="true" fill="#7A2E2E" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"><path d="M42 18l10-6h16l10 6 16 14-4 62-9-1V48l-3 80H42l-3-80v45l-9 1-4-62zM52 12l8 22 8-22M60 34v94M50 66h-4m28 0h-4"/></svg></a></sc-if></div></div><sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}"><div style="font-family:'Special Elite',serif;font-size:26px;line-height:1.15">Fringe jacket</div><div style="text-align:center">$85</div></sc-if><sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><div style="font-family:'Special Elite',serif;font-size:26px;line-height:1.15">High-rise denim</div><div style="text-align:center">$48</div></sc-if><sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div style="font-family:'Special Elite',serif;font-size:26px;line-height:1.15">Car coat</div><div style="text-align:center">$120</div></sc-if><div style="display:flex;align-items:center;gap:28px"><button type="button" aria-label="Previous featured item" onClick="{{ prev }}" style="flex:none;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;background:#3A1E1E;color:#E8E0D0;border:2px solid #E8E0D0;border-radius:0;cursor:pointer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3L6 10l7 7"/></svg></button><div role="status" style="font-size:14px;letter-spacing:.1em">{{ count }}<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">: {{ name }}</span></div><button type="button" aria-label="Next featured item" onClick="{{ next }}" style="flex:none;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;background:#3A1E1E;color:#E8E0D0;border:2px solid #E8E0D0;border-radius:0;cursor:pointer"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3l7 7-7 7"/></svg></button></div></div></section><div aria-hidden="true" style="height:18px;background:repeating-linear-gradient(90deg,#7A2E2E88 0 12px,transparent 12px 30px),repeating-linear-gradient(0deg,#3A1E1E 0 6px,#7A2E2E 6px 9px)"></div><main style="padding:24px 24px 40px"><h2 style="margin:0 0 24px;font:500 13px/1.4 'Courier Prime',serif;text-transform:uppercase;letter-spacing:.22em">More from this store</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px"><a href="Item.dc.html" style="text-decoration:none;color:#1C1A17;display:flex;flex-direction:column;min-width:0"><div style="box-sizing:border-box;height:200px;background:#F4F4F4;border-radius:0;border:3px solid #1C1A17;transform:rotate(-1.5deg);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 120 140" style="height:68%;max-width:80%" role="img" aria-label="Drawing standing in for a photo of Wool overcoat" fill="#8A8A8A" stroke="#111111" stroke-width="2.5"><path d="M42 18l10-6h16l10 6 16 14-4 62-9-1V48l-3 80H42l-3-80v45l-9 1-4-62zM52 12l8 22 8-22M60 34v94M50 66h-4m28 0h-4"/></svg></div><span style="margin-top:14px;font-weight:700">Wool overcoat</span><span>$140</span></a><a href="Item.dc.html" style="text-decoration:none;color:#1C1A17;display:flex;flex-direction:column;min-width:0"><div style="box-sizing:border-box;height:200px;background:#F4F4F4;border-radius:0;border:3px solid #1C1A17;transform:rotate(-1.5deg);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 120 140" style="height:68%;max-width:80%" role="img" aria-label="Drawing standing in for a photo of Suede vest" fill="#8A8A8A" stroke="#111111" stroke-width="2.5"><path d="M38 22l12-8h20l12 8 18 12-6 52-10-2 2-34-4 70H38l-4-70 2 34-10 2-6-52zM50 14l10 14 10-14M60 28v92M34 92l-3 16m9-14l-2 16m42-18l3 16m-9-14l2 16"/></svg></div><span style="margin-top:14px;font-weight:700">Suede vest</span><span>$40</span></a><a href="Item.dc.html" style="text-decoration:none;color:#1C1A17;display:flex;flex-direction:column;min-width:0"><div style="box-sizing:border-box;height:200px;background:#F4F4F4;border-radius:0;border:3px solid #1C1A17;transform:rotate(-1.5deg);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 120 140" style="height:68%;max-width:80%" role="img" aria-label="Drawing standing in for a photo of Flared cords" fill="#8A8A8A" stroke="#111111" stroke-width="2.5"><path d="M38 14h44l8 108H68l-8-70-8 70H30zM38 24h44M60 24v28M40 24c0 10 6 14 14 14M80 24c0 10-6 14-14 14"/></svg></div><span style="margin-top:14px;font-weight:700">Flared cords</span><span>$55</span></a><a href="Item.dc.html" style="text-decoration:none;color:#1C1A17;display:flex;flex-direction:column;min-width:0"><div style="box-sizing:border-box;height:200px;background:#F4F4F4;border-radius:0;border:3px solid #1C1A17;transform:rotate(-1.5deg);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 120 140" style="height:68%;max-width:80%" role="img" aria-label="Drawing standing in for a photo of Printed neckerchief" fill="none" stroke="#111111" stroke-width="2.5"><path d="M44 16c10 24 34 22 30 50-3 22-22 30-20 56M62 14c6 18 30 26 28 54-2 22-20 34-22 54M54 122l-4 8m12-8l-1 9m7-9l3 8"/></svg></div><span style="margin-top:14px;font-weight:700">Printed neckerchief</span><span>$18</span></a></div></main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1465}}'>
+class Component extends DCLogic {
+state={i:0};
+renderVals() {
+const i=this.state.i;
+const go=d=>this.setState({i:(this.state.i+d+3)%3});
+return {
+s0:i===0,s1:i===1,s2:i===2,count:(i+1)+' of 3',name:["Fringe jacket", "High-rise denim", "Car coat"][i],
+prev:()=>{this.swiped=false;go(-1)},
+next:()=>{this.swiped=false;go(1)},
+down:e=>{this.x=e.clientX;this.swiped=false},
+up:e=>{const d=e.clientX-this.x;if(this.x!=null&&Math.abs(d)>40){this.swiped=true;go(d<0?1:-1)}this.x=null},
+click:e=>{if(this.swiped){e.preventDefault();this.swiped=false}}
+};
+}
+}
+</script>
+</body>
+</html>
