@@ -80,6 +80,7 @@ Proposed handling for version 1:
 | --- | --- |
 | Two buyers check out at once | Reserve the item for the first for 10 minutes. Warn at 2 minutes left and allow one 10-minute extension. Leaving checkout does not restart the clock. After a hold runs out, that buyer waits 30 minutes to hold the same item again |
 | Payment fails | Item stays listed |
+| Payment finishes after the hold ran out | Complete the order if the item is still free. Refund in full automatically if someone else holds or bought it |
 | Seller does not ship in time | Cancel and refund |
 | Buyer reports a problem | Hold the payout and review by hand |
 | Tracking never shows delivery | Review by hand |

@@ -29,13 +29,15 @@ A starting prompt for any milestone:
 
 ## Stack
 
-Accepted December 28, with no changes.
+Accepted December 28. Tool versions, the Postgres driver and the CI service were added December 30.
 
 | Part | Choice | Why |
 | --- | --- | --- |
 | App | Next.js and TypeScript | One codebase for pages and server, and a strong front-end story |
+| Runtime and tools | Node 24, pnpm, TypeScript 6.0 | Node 24 is a long-term support release. Next.js’s ESLint config does not support TypeScript 7 yet |
 | Styling | Tailwind with CSS variables | Store themes become a set of variable values |
 | Database | Postgres on Neon, with Drizzle | Matches the data model, and the queries stay close to SQL |
+| Database driver | `pg` | Works the same with Neon and a plain Postgres, and supports the transactions holds need |
 | Sign-in | Better Auth | Recommended for new projects by the Auth.js team |
 | Images | Object storage, chosen at milestone 3 | Neon holds the database only, so photos need their own storage |
 | Payments | Stripe Connect, separate charges and transfers | Holds money until delivery |
@@ -43,8 +45,13 @@ Accepted December 28, with no changes.
 | Email | A transactional email service, chosen at milestone 2 | Verification, receipts, order links |
 | Hosting | Vercel | Simple deploys and previews |
 | Tests | Vitest, Playwright and axe | Logic, main flows and accessibility |
+| CI | GitHub Actions with a temporary Postgres | Runs on every push, with no secrets in the public repo |
 
 Vercel’s free Hobby plan is for non-commercial use and runs scheduled jobs once a day at most. That is fine for a demo. So check hold and review expiry when the page or record is read, and use a daily job for payout release and missed ship dates. Running it for real would mean a paid plan.
+
+**Databases:** two Neon branches, one for production and one shared by local work and Vercel previews.
+
+**Pushing:** milestone 0 goes straight to `main`. After that, each milestone gets a branch and a pull request.
 
 ## Milestones
 

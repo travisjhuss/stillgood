@@ -7,11 +7,11 @@ The version 1 records behind the user flows: accounts, stores, listings and orde
 *Diagram: Vintage marketplace ERD (data model map · 11 records)*
 
 Follow · user\_id PK FK · store\_id PK FK\
-User · id PK · email UK · username UK · password\_hash · email\_verified · interests · shipping\_address\
+User · id PK · email UK · username UK · email\_verified · interests · shipping\_address\
 Review · id PK · order\_id FK · author\_id FK · rating · comment · submitted\_at · shown\_at · author\_role\
 Store · id PK · owner\_id FK UK · name UK · slug UK · bio · aesthetic\_tags · logo\_url · theme · ship\_from\_address · stripe\_account\_id · last\_featured\_at\
-Listing · id PK · store\_id FK · name · description · category · brand · era · materials · condition · flaws · price\_cents · package\_weight · status · reserved\_until · hold\_extended · featured\_position\
-Order · id PK · listing\_id FK · buyer\_id FK · item\_price\_cents · shipping\_cents · fee\_cents · ship\_to\_address · payment\_id · tracking\_number · status · created\_at · shipped\_at · delivered\_at · problem\_note · problem\_reported\_at · resolved\_at · buyer\_email · access\_token UK\
+Listing · id PK · store\_id FK · name · description · category · brand · era · materials · condition · flaws · price\_cents · package\_weight · status · reserved\_until · reserved\_by · hold\_extended · featured\_position\
+Order · id PK · listing\_id FK · buyer\_id FK · item\_price\_cents · shipping\_cents · fee\_cents · ship\_to\_address · payment\_id · transfer\_id · refund\_id · tracking\_number · status · created\_at · shipped\_at · delivered\_at · problem\_note · problem\_reported\_at · resolved\_at · buyer\_email · access\_token UK\
 BlockedEmail · email PK · reason · blocked\_at\
 HoldCooldown · listing\_id FK · visitor\_key · email · wait\_until\
 Photo · id PK · listing\_id FK · image\_url · type · position\
@@ -26,14 +26,16 @@ Crow’s foot notation: two bars mean exactly one, a circle and bar mean zero or
 | --- | --- |
 | User | email, username, interests, shipping address |
 | Store | owner, name, web address, bio, aesthetic tags, logo, theme (preset, colors, fonts), ship-from address, Stripe account ID, last featured date |
-| Listing | store, name, description, category, brand, era, materials, condition, flaws, price, package weight, status, reserved until, hold extended, featured position (1 to 3, empty if not featured) |
+| Listing | store, name, description, category, brand, era, materials, condition, flaws, price, package weight, status, reserved until, reserved by (visitor key of the buyer holding it), hold extended, featured position (1 to 3, empty if not featured) |
 | Photo | listing, image, type, position |
 | Measurement | listing, name (such as pit to pit or inseam), value in inches |
-| Order | listing, buyer, item price, shipping price, platform fee, address, payment ID, tracking number, status, dates, problem note, buyer email, private link token (buyer is empty for guests) |
+| Order | listing, buyer, item price, shipping price, platform fee, address, payment ID, transfer ID, refund ID, tracking number, status, dates, problem note, buyer email, private link token (buyer is empty for guests) |
 | Review | order, author, rating, comment, date shown, buyer or seller side (author is empty for guests) |
 | Flag | listing, reporter, reason, status |
 | Follow | user, store |
 | HoldCooldown | listing, visitor key (browser), email if typed, wait until |
+
+**Sign-in records:** Better Auth keeps password hashes in its own account table and adds session and verification tables, so User has no password field. These tables are added in milestone 2 and are not in the diagram.
 
 **Listing status:** draft, published, reserved, sold, removed.
 
@@ -52,6 +54,7 @@ Agreed on December 23, 2026.
 | One account can buy and sell; a store is optional | No duplicate logins for sellers who also shop | Permissions depend on owning a store |
 | A listing is one item, with no quantity | Vintage pieces are one of a kind | Sellers with duplicates list each one |
 | Reserve a listing during checkout | Stops two buyers paying for the same item | Abandoned checkouts hide it for 10 minutes, or 20 if extended once |
+| A hold records who has it (added December 30) | Only that buyer can pay or extend | One more field to clear when a hold ends |
 | Measurements are separate rows | Categories need different measurements, and they stay filterable | One more join |
 | Orders copy price and address | Later edits cannot rewrite past sales | Some data is stored twice |
 | Money is stored in whole cents | Avoids rounding errors | Converted for display |

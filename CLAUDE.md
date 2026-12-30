@@ -13,6 +13,7 @@ A vintage-only resale marketplace with themed seller stores. A portfolio project
 ## How we work
 
 - Build one milestone at a time. Propose a plan, list anything unclear, and wait for an OK before writing code.
+- Milestone 0 goes to `main`. After that, use one branch and pull request per milestone.
 - Make small commits, and explain any new library before adding it.
 - Before finishing, run lint, type check and tests, and report anything that failed or was not run.
 - List the files added or moved and why, and flag tradeoffs.
@@ -39,7 +40,9 @@ A vintage-only resale marketplace with themed seller stores. A portfolio project
 
 The repo is public. Keep secrets in `.env.local`, commit only `.env.example`, and use Stripe test keys.
 
-## Folder layout (proposed, confirm in milestone 0)
+## Folder layout
+
+Create a folder only when it has a file to hold.
 
 ```
 src/
