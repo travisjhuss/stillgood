@@ -80,6 +80,13 @@ How to read "Who": Travis's request already named Vercel Blob, shrinking photos,
 - **Why:** some pieces lack a part, such as a vest without sleeves, so those are optional. Accessories need none.
 - **Who:** Claude Code
 
+### 12. Center forms on wide screens
+- **Status:** decided
+- **Context:** forms sat on the left with a large empty space beside them.
+- **Why:** they now line up under the logo. The width is set once in the shared page component, so every form page matches. Titles stay left-aligned within the column, as the visual guidelines ask.
+- **Tradeoff:** forms start in a different place than the full-width shop and item pages.
+- **Who:** Travis's idea, after trying the preview. Claude Code applied it to every form and short page
+
 ## Changes to the project docs
 
 | File | Change |
@@ -103,16 +110,19 @@ How to read "Who": Travis's request already named Vercel Blob, shrinking photos,
 **Checked**
 - Lint, type check and build pass.
 - 154 unit and database tests pass. They cover the rules about money, publishing and permissions.
-- 76 browser tests pass, across 320px and 1280px, with axe scans. 10 are skipped because they apply to only one screen size.
+- 78 browser tests pass, across 320px and 1280px, with axe scans. 10 are skipped because they apply to only one screen size.
 - A test file was saved to, read from and deleted from the preview photo store, from Travis's computer.
+- Travis published an item on the Vercel preview.
 - Claude Code compared phone and desktop screenshots with the wireframes by eye.
 
 **Not checked**
-- Uploading and publishing on Vercel itself.
+- The live site, until the pull request is merged.
 - Real iPhone photos.
 - No screen reader pass, and no browser other than Chromium.
 
 **Problems along the way**
+- The preview had no Publish button, because it was built before the payouts setting was added. A new build fixed it.
+- Browser tests failed on GitHub's empty database, because the test runner waited for a home page that now needs tables. It now waits for a page that does not.
 - Screenshots showed that the item photo had no height on phones, though every test passed. It is fixed, and a test now checks its size.
 - After removing a photo, its description stayed for the next one. A test found this and it is fixed.
 - Database tests shared one database while running at the same time, so one could empty it during another. They now take turns.
