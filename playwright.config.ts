@@ -28,7 +28,8 @@ export default defineConfig({
   // Tests the production build, so run `pnpm build` first.
   webServer: {
     command: `pnpm start --port ${PORT}`,
-    url: APP_URL,
+    // A page that needs no database: Playwright waits for it before globalSetup makes the tables.
+    url: `${APP_URL}/design`,
     reuseExistingServer: false,
     // Fixed values, so tests never use real accounts, secrets or the dev database.
     env: {
