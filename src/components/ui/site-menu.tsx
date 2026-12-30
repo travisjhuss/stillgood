@@ -100,7 +100,7 @@ export function SiteMenu({ signOutAction }: SiteMenuProps) {
               </svg>
             </button>
           </div>
-          <SteppedLine />
+          <SteppedLine filled />
           <nav aria-label="Menu" className="flex flex-1 flex-col">
             <ul className="mt-3 border-t-2 border-ink *:border-b-2 *:border-ink">
               <li>

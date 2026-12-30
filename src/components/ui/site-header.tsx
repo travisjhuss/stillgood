@@ -61,9 +61,10 @@ export function SiteHeader({ signOutAction }: SiteHeaderProps) {
           <NavLink href="/" label="Shop" desktopOnly />
           <NavLink href="/stores" label="Stores" desktopOnly prefetch={false} />
         </div>
+        {/* Tighter letters on the narrowest phones leave a gap beside the menu button. */}
         <Link
           href="/"
-          className="flex min-h-11 items-center text-wordmark font-light tracking-wordmark uppercase no-underline hover:underline md:text-wordmark-lg"
+          className="flex min-h-11 items-center text-wordmark font-light tracking-wordmark uppercase max-[359px]:tracking-label no-underline hover:underline md:text-wordmark-lg"
         >
           Stillgood
         </Link>

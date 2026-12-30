@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { expectLargeTouchTargets, expectNoAxeViolations, expectNoSidewaysScroll } from "./page-checks";
 
 const PHONE_MAX_WIDTH = 767;
+const MIN_HEADER_GAP_PX = 8;
 /** More presses than the drawer has controls, so focus has to go all the way around. */
 const TAB_PRESSES = 12;
 
@@ -70,6 +71,14 @@ test.describe("on a phone", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     expect(await readAnimation()).toBe("none");
   });
+});
+
+test("keeps clear of the marketplace name", async ({ page, viewport }) => {
+  test.skip((viewport?.width ?? 0) > PHONE_MAX_WIDTH, "The menu is phone only");
+  const button = await page.getByRole("button", { name: "Menu", exact: true }).boundingBox();
+  const name = await page.getByRole("link", { name: "Stillgood" }).boundingBox();
+  const gap = (name?.x ?? 0) - ((button?.x ?? 0) + (button?.width ?? 0));
+  expect(gap).toBeGreaterThanOrEqual(MIN_HEADER_GAP_PX);
 });
 
 test("is not needed on a desktop", async ({ page, viewport }) => {

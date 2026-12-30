@@ -35,7 +35,11 @@ Crow’s foot notation: two bars mean exactly one, a circle and bar mean zero or
 | Follow | user, store |
 | HoldCooldown | listing, visitor key (browser), email if typed, wait until |
 
-**Sign-in records:** Better Auth keeps password hashes in its own account table and adds session and verification tables, so User has no password field. These tables are added in milestone 2 and are not in the diagram.
+**Sign-in records:** Better Auth keeps password hashes in its own account table and adds session and verification tables, so User has no password field. These tables, and one that counts recent tries for rate limits, were added in milestone 2 and are not in the diagram. User also has a display username, which keeps the capitals the person typed.
+
+**Ship-from address:** stored as street, unit, city, state and ZIP. It is private to the store’s owner.
+
+**Added when needed:** milestone 2 created User and Store without the fields later milestones use, such as interests, shipping address, logo, theme and Stripe account ID.
 
 **Listing status:** draft, published, reserved, sold, removed.
 
