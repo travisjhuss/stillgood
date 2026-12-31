@@ -39,7 +39,10 @@ export default async function PreviewListingPage({
       <Message variant="notice" title="This is a preview.">
         <p>Only you can see it until you publish.</p>
       </Message>
-      <ItemDetails item={item} />
+      <ItemDetails
+        item={item}
+        purchase={<p className="border-2 border-ink px-4 py-3">Buyers see the Buy button here.</p>}
+      />
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
         {hasPayoutsConnected() ? (
           <form action={publishListingAction.bind(null, listing.id)}>

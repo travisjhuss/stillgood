@@ -25,7 +25,8 @@ export default async function SellPage() {
 
   const listings = await listOwnListings(user.id);
   const drafts = listings.filter(({ status }) => status === "draft");
-  const published = listings.filter(({ status }) => status === "published");
+  const published = listings.filter(({ status }) => status === "published" || status === "reserved");
+  const sold = listings.filter(({ status }) => status === "sold");
 
   return (
     <PageMain width="narrow">
@@ -55,6 +56,12 @@ export default async function SellPage() {
             <p className="pt-4">No drafts. You can save a listing at any point and finish it later.</p>
           )}
         </section>
+        {sold.length > 0 && (
+          <section>
+            <SectionHeading numeral="III">Sold</SectionHeading>
+            <OwnListingList listings={sold} />
+          </section>
+        )}
         <div className="flex flex-col gap-6">
           <ButtonLink variant="outline" href={publicStorePath(store.slug)}>
             View your store
