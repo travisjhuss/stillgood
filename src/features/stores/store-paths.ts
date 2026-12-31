@@ -1,5 +1,10 @@
 /** Addresses of the store setup pages. */
-export const STORE_PATHS = { home: "/sell", create: "/sell/store", edit: "/sell/store/edit" } as const;
+export const STORE_PATHS = {
+  home: "/sell",
+  create: "/sell/store",
+  style: "/sell/store/style",
+  edit: "/sell/store/edit",
+} as const;
 
 /** Address of the list of stores. */
 export const STORES_PATH = "/stores";

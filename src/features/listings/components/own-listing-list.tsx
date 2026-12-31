@@ -4,6 +4,7 @@ import { removeListingAction } from "../listing-actions";
 import { editListingPath, itemPath } from "../listing-paths";
 import type { OwnListing } from "../listing-queries";
 import { formatPrice } from "../price";
+import { FeatureButton } from "./feature-button";
 import { PhotoFrame, rotateFrameColor } from "./photo-frame";
 
 const LINK_CLASSES = "inline-flex min-h-11 min-w-11 items-center";
@@ -20,8 +21,9 @@ export function OwnListingList({ listings }: { listings: OwnListing[] }) {
 }
 
 function OwnListingRow({ listing, index }: { listing: OwnListing; index: number }) {
-  const { id, status, priceCents, photoUrl } = listing;
+  const { id, status, priceCents, photoUrl, featuredPosition } = listing;
   const isPublished = status === "published";
+  const isFeatured = featuredPosition !== null;
   const name = listing.name || "Untitled draft";
 
   return (
@@ -39,7 +41,10 @@ function OwnListingRow({ listing, index }: { listing: OwnListing; index: number 
           {name}
           {priceCents !== null && ` · ${formatPrice(priceCents)}`}
         </h3>
-        <p className="text-small text-muted">{isPublished ? "Published" : "Draft"}</p>
+        <p className="text-small text-muted">
+          {isPublished ? "Published" : "Draft"}
+          {isFeatured && " · Featured"}
+        </p>
         <div className="flex flex-wrap gap-x-6">
           {isPublished && (
             <Link href={itemPath(id)} className={LINK_CLASSES}>
@@ -49,6 +54,9 @@ function OwnListingRow({ listing, index }: { listing: OwnListing; index: number 
           <Link href={editListingPath(id)} className={LINK_CLASSES}>
             Edit<span className="sr-only"> {name}</span>
           </Link>
+          {isPublished && (
+            <FeatureButton listingId={id} itemName={name} isFeatured={isFeatured} />
+          )}
           <ConfirmDialog
             trigger={isPublished ? "Sold elsewhere, remove" : "Delete draft"}
             triggerContext={name}

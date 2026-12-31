@@ -4,9 +4,10 @@ import { listings, measurements, photos, stores, users } from "@/db/schema";
 import { findPhotoSlot } from "../photo-slots";
 
 type ListingColumns = typeof listings.$inferInsert;
+type StoreColumns = typeof stores.$inferInsert;
 
 /** Adds a store straight to the test database, without going through sign-up. */
-export async function addTestStore(name: string) {
+export async function addTestStore(name: string, changes: Partial<StoreColumns> = {}) {
   const id = randomUUID();
   await db.insert(users).values({
     id,
@@ -27,6 +28,7 @@ export async function addTestStore(name: string) {
       shipFromCity: "Chicago",
       shipFromState: "IL",
       shipFromZip: "60601",
+      ...changes,
     })
     .returning();
   if (!store) throw new Error("The test store was not added.");

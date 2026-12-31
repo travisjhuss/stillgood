@@ -24,8 +24,8 @@ export async function expectLargeTouchTargets(page: Page) {
     const controls = document.querySelectorAll("a, button, input, select, textarea");
     return [...controls]
       .map((control) =>
-        // Tapping anywhere on a checkbox's label works, so measure the label.
-        control.matches("[type=checkbox]") ? (control.closest("label") ?? control) : control,
+        // Tapping anywhere on the label of a checkbox or radio button works, so measure that.
+        control.matches("[type=checkbox], [type=radio]") ? (control.closest("label") ?? control) : control,
       )
       .map((target) => ({ name: target.textContent || target.id, box: target.getBoundingClientRect() }))
       // Hidden controls have no size, and the skip link is 1px until it gets focus.

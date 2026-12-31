@@ -8,6 +8,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { ACCOUNT_PATHS } from "@/features/accounts/account-paths";
 import { getCurrentUser } from "@/features/accounts/current-user";
 import { OwnListingList } from "@/features/listings/components/own-listing-list";
+import { FEATURED_MAX } from "@/features/listings/featured-limit";
 import { startListingAction } from "@/features/listings/listing-actions";
 import { listOwnListings } from "@/features/listings/listing-queries";
 import { STORE_PATHS, publicStorePath } from "@/features/stores/store-paths";
@@ -36,7 +37,12 @@ export default async function SellPage() {
         <section>
           <SectionHeading numeral="I">Listed</SectionHeading>
           {published.length > 0 ? (
-            <OwnListingList listings={published} />
+            <>
+              <p className="pt-4 text-small text-muted">
+                Feature up to {FEATURED_MAX} items to show them first in your store.
+              </p>
+              <OwnListingList listings={published} />
+            </>
           ) : (
             <p className="pt-4">Nothing is listed yet. Items appear here once you publish them.</p>
           )}
@@ -52,6 +58,9 @@ export default async function SellPage() {
         <div className="flex flex-col gap-6">
           <ButtonLink variant="outline" href={publicStorePath(store.slug)}>
             View your store
+          </ButtonLink>
+          <ButtonLink variant="outline" href={STORE_PATHS.style}>
+            Style your store
           </ButtonLink>
           <ButtonLink variant="outline" href={STORE_PATHS.edit}>
             Edit store details

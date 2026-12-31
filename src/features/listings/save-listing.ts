@@ -113,7 +113,10 @@ export function publishListing(
 export async function removeListing(ownerId: string, listingId: string): Promise<boolean> {
   const unusedPhotos = await changeOwnListing(ownerId, listingId, async (tx, listing) => {
     if (listing.status === "published") {
-      await tx.update(listings).set({ status: "removed" }).where(eq(listings.id, listingId));
+      await tx
+        .update(listings)
+        .set({ status: "removed", featuredPosition: null })
+        .where(eq(listings.id, listingId));
       return [];
     }
     const draftPhotos = await tx.query.photos.findMany({ where: eq(photos.listingId, listingId) });

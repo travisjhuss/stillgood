@@ -19,7 +19,7 @@ export default async function SellerAccountPage() {
         heading={
           <>
             <PageTitle>Open a store</PageTitle>
-            <p className="text-small text-muted">Step 1 of 2 · Your account</p>
+            <p className="text-small text-muted">Step 1 of 3 · Your account</p>
           </>
         }
       />
