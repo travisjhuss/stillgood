@@ -9,6 +9,9 @@ import { loadStripe, type Appearance } from "@stripe/stripe-js";
 import { useState, type ReactNode } from "react";
 import { Message } from "@/components/ui/message";
 
+/** As tall as Stripe's fields: stacked on a phone, in rows on wider screens. */
+const RESERVED_SPACE = "min-h-115 sm:min-h-57";
+
 type StripeCheckoutProps = { publishableKey: string; clientSecret: string; children: ReactNode };
 
 /**
@@ -17,7 +20,11 @@ type StripeCheckoutProps = { publishableKey: string; clientSecret: string; child
  */
 export function StripeCheckout({ publishableKey, clientSecret, children }: StripeCheckoutProps) {
   // Kept from the first render, because Stripe does not allow a change afterward.
-  const [stripe] = useState(() => loadStripe(publishableKey));
+  const [stripe] = useState(() =>
+    // Stripe adds a floating button for developers in test mode. This site is always in test
+    // mode, so visitors would see it over the page, and it fails an accessibility check.
+    loadStripe(publishableKey, { developerTools: { assistant: { enabled: false } } }),
+  );
   const [options] = useState(() => ({
     clientSecret,
     elementsOptions: { appearance: readAppearance() },
@@ -42,12 +49,22 @@ export function StripeCardFields() {
       </Message>
     );
   }
-  if (state.type === "loading") return <p role="status">Loading the card fields.</p>;
+  if (state.type === "loading") {
+    return (
+      <p role="status" className={RESERVED_SPACE}>
+        Loading the card fields.
+      </p>
+    );
+  }
   return (
-    <PaymentElement
-      options={{ wallets: { applePay: "never", googlePay: "never", link: "never" } }}
-      onLoadError={() => setHasFailed(true)}
-    />
+    // Stripe's frame only grows to its full height once it scrolls into view. Without this space
+    // kept free, that would push the Pay button away just as someone on a phone taps it.
+    <div className={RESERVED_SPACE}>
+      <PaymentElement
+        options={{ wallets: { applePay: "never", googlePay: "never", link: "never" } }}
+        onLoadError={() => setHasFailed(true)}
+      />
+    </div>
   );
 }
 

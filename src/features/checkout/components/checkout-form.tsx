@@ -24,6 +24,12 @@ const CONNECTION_PROBLEM: Problem = {
   text: "Check your connection and try again. You will never pay twice for one item.",
 };
 
+/** Stripe marks the field itself, but that is easy to miss far above the Pay button. */
+const CARD_NOT_READY: Problem = {
+  title: "Check your card details.",
+  text: "The payment section below shows what is missing or wrong.",
+};
+
 type Problem = { title: string; text: string };
 type PaymentResult = { sessionId: string } | { problem: Problem };
 
@@ -160,10 +166,8 @@ function CheckoutFields({
       showProblem(undefined, listFieldErrors(details.error));
       return null;
     }
-    // Stripe shows what is wrong beside each card field and moves focus there.
     if (!isCardReady) {
-      setProblem(undefined);
-      setErrors([]);
+      showProblem(CARD_NOT_READY);
       return null;
     }
 
