@@ -3,7 +3,7 @@ import { CATEGORIES, CONDITIONS, ERAS, isChoice, measurementsFor } from "./listi
 import type { ListingDetails } from "./listing-rules";
 
 /** A listing as saved, with its photos and measurements. */
-export type ListingRecord = Omit<typeof listings.$inferSelect, "search"> & {
+export type ListingRecord = Omit<typeof listings.$inferSelect, "search" | "reservedBy"> & {
   photos: (typeof photos.$inferSelect)[];
   measurements: (typeof measurements.$inferSelect)[];
 };

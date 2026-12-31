@@ -1,17 +1,17 @@
-import { and, asc, count, desc, eq, exists, gte, isNotNull, isNull, lte, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, exists, gte, inArray, isNotNull, isNull, lte, or, sql, type SQL } from "drizzle-orm";
 import { cache } from "react";
 import { db } from "@/db/client";
 import { listings, measurements, photos, stores } from "@/db/schema";
 import { toItem, type Item } from "./item";
+import { currentStatus, isForSale } from "./listing-availability";
 import { isListingId } from "./own-listing";
 import { FRONT_POSITION } from "./photo-slots";
 import type { InchesRange, ShopFilters, SortKey } from "./shop-filters";
 
-// What anyone may see. Every query here must only return published items.
+// What anyone may see. Lists only show items that are for sale right now.
 
 export const ITEMS_PER_PAGE = 24;
 
-const isPublished = eq(listings.status, "published");
 const hasFrontPhoto = and(eq(photos.listingId, listings.id), eq(photos.position, FRONT_POSITION));
 
 const CARD_COLUMNS = {
@@ -36,7 +36,7 @@ const ORDERS: Record<SortKey, SQL[]> = {
  * all. A page past the end, such as from an old link, gives the last one.
  */
 async function listItems(condition: SQL | undefined, sort: SortKey, requestedPage: number) {
-  const where = and(isPublished, condition);
+  const where = and(isForSale, condition);
   const [total] = await db
     .select({ count: count() })
     .from(listings)
@@ -85,7 +85,7 @@ export function listFeaturedItems(storeId: string): Promise<ItemCardData[]> {
     .select(CARD_COLUMNS)
     .from(listings)
     .innerJoin(photos, hasFrontPhoto)
-    .where(and(isPublished, eq(listings.storeId, storeId), isNotNull(listings.featuredPosition)))
+    .where(and(isForSale, eq(listings.storeId, storeId), isNotNull(listings.featuredPosition)))
     .orderBy(asc(listings.featuredPosition));
 }
 
@@ -116,20 +116,44 @@ function matchesInches({ name, min, max }: InchesRange): SQL {
   );
 }
 
-/** Returns a published item for its public page, or null. Cached, so a page and its title ask once. */
-export const findPublicItem = cache(async (listingId: string): Promise<Item | null> => {
-  if (!isListingId(listingId)) return null;
-  const listing = await db.query.listings.findFirst({
-    columns: { search: false },
-    where: and(eq(listings.id, listingId), isPublished),
-    with: {
-      photos: { orderBy: asc(photos.position) },
-      measurements: true,
-      store: { columns: { name: true, slug: true } },
-    },
-  });
-  return listing ? toItem(listing) : null;
-});
+/** What a visitor can do with an item. "held-by-you" means this browser is checking out with it. */
+export type Availability = "for-sale" | "held" | "held-by-you" | "sold";
+
+const AVAILABILITY = { published: "for-sale", reserved: "held", sold: "sold" } as const;
+
+/**
+ * Returns an item for its public page and whether it can be bought, or null. Drafts and
+ * removed items stay hidden. Cached, so a page and its title ask once.
+ */
+export const findPublicItem = cache(
+  async (
+    listingId: string,
+    visitorKey: string | null = null,
+  ): Promise<{ item: Item; availability: Availability } | null> => {
+    if (!isListingId(listingId)) return null;
+    const listing = await db.query.listings.findFirst({
+      columns: { search: false },
+      extras: { currentStatus: currentStatus.as("current_status") },
+      where: and(
+        eq(listings.id, listingId),
+        inArray(listings.status, ["published", "reserved", "sold"]),
+      ),
+      with: {
+        photos: { orderBy: asc(photos.position) },
+        measurements: true,
+        store: { columns: { name: true, slug: true } },
+      },
+    });
+    const item = listing && toItem(listing);
+    if (!item || listing.currentStatus === "draft" || listing.currentStatus === "removed") {
+      return null;
+    }
+
+    const availability = AVAILABILITY[listing.currentStatus];
+    const isTheirs = availability === "held" && listing.reservedBy === visitorKey;
+    return { item, availability: isTheirs ? "held-by-you" : availability };
+  },
+);
 
 /** Lists every store with a published item from A to Z, with a count and its three newest photos. */
 export async function listOpenStores() {
@@ -143,7 +167,7 @@ export async function listOpenStores() {
     })
     .from(listings)
     .innerJoin(photos, hasFrontPhoto)
-    .where(isPublished)
+    .where(isForSale)
     .as("ranked");
 
   return db
@@ -169,7 +193,7 @@ export function listFeaturableStores() {
     })
     .from(listings)
     .innerJoin(photos, hasFrontPhoto)
-    .where(isPublished)
+    .where(isForSale)
     .orderBy(listings.storeId, desc(listings.publishedAt))
     .as("newest");
 

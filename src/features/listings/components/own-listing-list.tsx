@@ -9,7 +9,15 @@ import { PhotoFrame, rotateFrameColor } from "./photo-frame";
 
 const LINK_CLASSES = "inline-flex min-h-11 min-w-11 items-center";
 
-/** The seller's own drafts or published items, with a way to edit and remove each one. */
+const STATUS_LABELS: Record<OwnListing["status"], string> = {
+  draft: "Draft",
+  published: "Published",
+  reserved: "On hold, a buyer is checking out",
+  sold: "Sold",
+  removed: "Removed",
+};
+
+/** The seller's own items, with a way to edit and remove the ones that are not held or sold. */
 export function OwnListingList({ listings }: { listings: OwnListing[] }) {
   return (
     <ul>
@@ -23,6 +31,8 @@ export function OwnListingList({ listings }: { listings: OwnListing[] }) {
 function OwnListingRow({ listing, index }: { listing: OwnListing; index: number }) {
   const { id, status, priceCents, photoUrl, featuredPosition } = listing;
   const isPublished = status === "published";
+  // The server refuses changes to held and sold items, so do not offer them.
+  const canChange = isPublished || status === "draft";
   const isFeatured = featuredPosition !== null;
   const name = listing.name || "Untitled draft";
 
@@ -42,34 +52,38 @@ function OwnListingRow({ listing, index }: { listing: OwnListing; index: number 
           {priceCents !== null && ` · ${formatPrice(priceCents)}`}
         </h3>
         <p className="text-small text-muted">
-          {isPublished ? "Published" : "Draft"}
+          {STATUS_LABELS[status]}
           {isFeatured && " · Featured"}
         </p>
         <div className="flex flex-wrap items-start gap-x-6">
-          {isPublished && (
+          {status !== "draft" && (
             <Link href={itemPath(id)} className={LINK_CLASSES}>
               View<span className="sr-only"> {name}</span>
             </Link>
           )}
-          <Link href={editListingPath(id)} className={LINK_CLASSES}>
-            Edit<span className="sr-only"> {name}</span>
-          </Link>
+          {canChange && (
+            <Link href={editListingPath(id)} className={LINK_CLASSES}>
+              Edit<span className="sr-only"> {name}</span>
+            </Link>
+          )}
           {isPublished && (
             <FeatureButton listingId={id} itemName={name} isFeatured={isFeatured} />
           )}
-          <ConfirmDialog
-            trigger={isPublished ? "Sold elsewhere, remove" : "Delete draft"}
-            triggerContext={name}
-            question={isPublished ? `Remove ${name}?` : `Delete ${name}?`}
-            confirmLabel={isPublished ? "Remove item" : "Delete draft"}
-            pendingLabel={isPublished ? "Removing" : "Deleting"}
-            cancelLabel="Keep it"
-            action={removeListingAction.bind(null, id)}
-          >
-            {isPublished
-              ? "Buyers will no longer see it. For now, a removed item cannot be put back."
-              : "The draft and its photos will be deleted. This cannot be undone."}
-          </ConfirmDialog>
+          {canChange && (
+            <ConfirmDialog
+              trigger={isPublished ? "Sold elsewhere, remove" : "Delete draft"}
+              triggerContext={name}
+              question={isPublished ? `Remove ${name}?` : `Delete ${name}?`}
+              confirmLabel={isPublished ? "Remove item" : "Delete draft"}
+              pendingLabel={isPublished ? "Removing" : "Deleting"}
+              cancelLabel="Keep it"
+              action={removeListingAction.bind(null, id)}
+            >
+              {isPublished
+                ? "Buyers will no longer see it. For now, a removed item cannot be put back."
+                : "The draft and its photos will be deleted. This cannot be undone."}
+            </ConfirmDialog>
+          )}
         </div>
       </div>
     </li>

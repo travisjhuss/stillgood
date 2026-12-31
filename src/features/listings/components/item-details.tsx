@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { PageTitle } from "@/components/ui/page-title";
 import { publicStorePath } from "@/features/stores/store-paths";
 import type { Item } from "../item";
@@ -7,8 +8,14 @@ import { PhotoViewer } from "./photo-viewer";
 
 const RETURNS = "Only if not as described or never arrives";
 
+type ItemDetailsProps = {
+  item: Item;
+  /** What stands where buyers find the Buy button. */
+  purchase: ReactNode;
+};
+
 /** The item page's content, also used for the seller's preview. */
-export function ItemDetails({ item }: { item: Item }) {
+export function ItemDetails({ item, purchase }: ItemDetailsProps) {
   const facts = [
     { label: "Size on tag", text: item.size },
     { label: "Flaws", text: item.flaws },
@@ -31,7 +38,7 @@ export function ItemDetails({ item }: { item: Item }) {
           </p>
           <p className="text-small text-muted">Shipping shown before you pay</p>
         </div>
-        <p className="border-2 border-ink px-4 py-3">Checkout is coming soon.</p>
+        {purchase}
         {item.measurements.length > 0 && (
           <section className="flex flex-col gap-2 pr-1.5">
             <h2 className="caps-label">Flat measurements, inches</h2>
