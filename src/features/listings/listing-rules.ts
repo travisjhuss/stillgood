@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { listFieldErrors, type FieldError } from "@/components/ui/field-errors";
+import { MAX_PACKAGE_POUNDS, findShippingCents } from "@/features/shipping/shipping-price";
 import {
   FIELD_ORDER,
   TICKED,
@@ -30,8 +31,6 @@ const FLAWS_MAX_LENGTH = 500;
 const PHOTO_DESCRIPTION_MAX_LENGTH = 200;
 const MIN_PRICE_CENTS = 100;
 const MAX_PRICE_CENTS = 1_000_000;
-/** The heaviest parcel the US Postal Service takes. */
-const MAX_WEIGHT_POUNDS = 70;
 const MAX_INCHES = 100;
 const NUMBER_PATTERN = /^\d{1,4}(\.\d{1,2})?$/;
 
@@ -102,10 +101,10 @@ const optionalNumber = (max: number, message: string) =>
     return z.NEVER;
   });
 
-const weight = optionalNumber(
-  MAX_WEIGHT_POUNDS,
-  `Enter the weight in pounds, up to ${MAX_WEIGHT_POUNDS}, such as 3 or 2.5.`,
-).transform((pounds) => (pounds === null ? null : poundsToOunces(pounds)));
+const WEIGHT_MESSAGE = `Enter the weight in pounds, up to ${MAX_PACKAGE_POUNDS}, such as 3 or 2.5.`;
+const weight = optionalNumber(MAX_PACKAGE_POUNDS, WEIGHT_MESSAGE).transform((pounds) =>
+  pounds === null ? null : poundsToOunces(pounds),
+);
 
 const inches = (label: string) =>
   optionalNumber(MAX_INCHES, `${label}: enter inches up to ${MAX_INCHES}, such as 20 or 20.5.`);
@@ -237,6 +236,12 @@ export function findMissingDetails(
   require(details.flaws || details.noFlaws, "flaws", "Describe the flaws, or tick No flaws.");
   require(details.priceCents, "price", "Enter a price.");
   require(details.packageWeightOz, "weight", "Enter the package weight.");
+  // A draft saved before the limit was lowered can still be over it.
+  require(
+    details.packageWeightOz === null || findShippingCents(details.packageWeightOz) !== null,
+    "weight",
+    WEIGHT_MESSAGE,
+  );
   return errors;
 }
 
