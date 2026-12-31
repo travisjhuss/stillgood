@@ -21,7 +21,8 @@ export function StorePhoto({ photo, sizes, isMain }: StorePhotoProps) {
         fetchPriority={isMain ? "high" : undefined}
         // Otherwise a mouse picks the picture up instead of swiping it.
         draggable={false}
-        className="object-cover"
+        // Sellers' photos are tall, so a wide frame crops them. Keep the top, where collars are.
+        className="object-cover object-[50%_20%]"
       />
     </div>
   );

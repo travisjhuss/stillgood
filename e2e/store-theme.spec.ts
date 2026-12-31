@@ -127,12 +127,15 @@ test("one featured item has no arrows or count, and none hides the section", asy
   await expect(page.getByRole("heading", { name: "For sale" })).toBeVisible();
 });
 
-test("a desktop shows the featured photo slightly right of center", async ({ page, viewport }) => {
+test("a desktop shows a wide featured photo right of center, with items close below", async ({ page, viewport }) => {
   const width = viewport?.width ?? 0;
   test.skip(width < DESKTOP_MIN_WIDTH, "Phones stack the section");
-  const store = await addStore({ photoUrl, featured: ["Fringe jacket", "High-rise denim"] });
+  const store = await addStore({ photoUrl, featured: ["Fringe jacket", "High-rise denim"], others: ["Vest"] });
   await page.goto(store.path);
   const box = await featuredSection(page).getByRole("img").boundingBox();
+  expect(box?.width).toBeGreaterThan(box?.height ?? 0);
+  // The next item shows without scrolling.
+  await expect(page.getByRole("link", { name: "Vest" })).toBeInViewport();
   const offset = (box?.x ?? 0) + (box?.width ?? 0) / 2 - width / 2;
   expect(offset).toBeGreaterThan(width * 0.05);
   expect(offset).toBeLessThan(width * 0.2);

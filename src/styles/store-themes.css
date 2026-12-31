@@ -139,14 +139,19 @@
     "previous count next";
 }
 
-/* Tailwind's lg size. The left column is wider, which sets the photo right of center. */
+/* Tailwind's lg size. The left column is wider, which sets the photo right of center.
+   The arrows share the photo's area. */
 @media (min-width: 64rem) {
   .featured-items {
-    grid-template-columns:
-      minmax(0, 1.4fr) 3rem minmax(0, 25.5rem) 3rem minmax(0, 0.6fr);
+    /* In front of the band and the page, because the photo hangs over both. */
+    position: relative;
+    z-index: 1;
+    grid-template-columns: minmax(0, 1fr) clamp(30rem, 34vw, 35rem) minmax(0, 0.45fr);
+    grid-template-rows: 1fr auto 1fr;
+    gap: 0.75rem 3.5rem;
     grid-template-areas:
-      "title previous photo next price"
-      "name previous photo next more"
-      ". . count . .";
+      "title photo price"
+      "name photo more"
+      "count photo more";
   }
 }

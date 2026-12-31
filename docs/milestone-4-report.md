@@ -85,6 +85,13 @@ How to read "Who": Travis's request already named the five presets, a primary an
 - **Tradeoff:** those tests skip the forms, so other tests still go through them. The test setup replaces the database address first, so these tests can never reach the real one.
 - **Who:** Claude Code
 
+### 13. Make the desktop featured section shorter and wider
+- **Status:** decided
+- **Context:** built as drawn, it had wide empty areas beside the photo and pushed the other items down the page.
+- **Why:** the photo is now wider than it is tall. The name and price sit close to it, the arrows overlap its edges, and it hangs over the band into the items below. The next items show without scrolling at 1280 by 800.
+- **Tradeoff:** it no longer matches the `DeskStore` drawings, and a wide frame crops tall photos. It keeps the top of the photo, where collars are, and the item page shows all of it.
+- **Who:** Travis's feedback after trying the preview. He asked for a shorter section and a wider photo, and was open to overlap. The layout was Claude Code's
+
 ## Changes to the project docs
 
 | File | Change |
@@ -92,7 +99,7 @@ How to read "Who": Travis's request already named the five presets, a primary an
 | Build plan | Logos as a fast follow, and the screens that were not drawn |
 | User flows | The style step can be skipped, logos come later, and how featured items are picked |
 | Data model | How a style and a featured position are saved |
-| Visual guidelines | Accents are decoration only, and stores have their own header |
+| Visual guidelines | Accents are decoration only, stores have their own header, and the desktop featured layout |
 | Milestone 3 report | It is merged and live, and Travis published an item there |
 | README | Current status |
 
@@ -110,10 +117,11 @@ How to read "Who": Travis's request already named the five presets, a primary an
 - Lint, type check and build pass.
 - 231 unit and database tests pass. They cover the contrast of every palette and 4,096 custom colors, who can style a store or feature its items, and the three-item limit.
 - 125 browser tests pass, across 320px and 1280px. Every palette and font has an axe scan. 11 are skipped because they apply to only one screen size.
+- Travis tried the Vercel preview and said everything works. The new desktop featured layout came after that.
 - Claude Code compared screenshots of each preset with the wireframes by eye, on phone and desktop, and looked at long names at 320px, 768px and 1024px.
 
 **Not checked**
-- The Vercel preview and the live site.
+- The live site, until the pull request is merged.
 - Real photos in the arched frames, and a swipe on a real phone. Tests swipe with a mouse.
 - No screen reader pass, and no browser other than Chromium.
 
