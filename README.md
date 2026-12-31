@@ -3,10 +3,9 @@
 A vintage-only resale marketplace with themed seller stores. This is a portfolio
 project in progress, and Stripe runs in test mode only.
 
-**Status:** milestone 4, store themes. A seller can sign up, create a store, style it with a
-preset or their own colors, publish items with photos and feature up to three of them.
-Visitors can search, filter and browse by store. The shared colors, type and components are
-shown at `/design`. See [the build plan](docs/build-plan.md) for what comes next.
+**Status:** milestone 5, checkout and hold. Sellers can open a styled store and publish items.
+Guests can hold an item for 10 minutes, pay with a Stripe test card and follow a private link
+to their order. The shared colors, type and components are shown at `/design`. See [the build plan](docs/build-plan.md) for what comes next.
 
 ## Run it locally
 
@@ -22,6 +21,9 @@ newest file to follow its link.
 
 Photos are saved in `.photos/` unless `BLOB_READ_WRITE_TOKEN` is set. If your database is
 shared with previews, use the token of the preview photo store so both show the same photos.
+
+To pay locally, add the two Stripe test keys to `.env.local`. Card details go straight to
+Stripe. The test card is 4242 4242 4242 4242 with any future date and any 3-digit code.
 
 Publishing needs payouts, which arrive in milestone 6. Until then, set
 `TEST_PAYOUTS_CONNECTED=true` on the server to publish.

@@ -34,12 +34,13 @@ Crow’s foot notation: two bars mean exactly one, a circle and bar mean zero or
 | Flag | listing, reporter, reason, status |
 | Follow | user, store |
 | HoldCooldown | listing, visitor key (browser), email if typed, wait until |
+| Checkout | listing, visitor key, buyer, item and shipping price, email and address until it ends, Stripe session ID, payment ID, refund ID, refund tries and last error, status |
 
 **Sign-in records:** Better Auth keeps password hashes in its own account table and adds session and verification tables, so User has no password field. These tables, and one that counts recent tries for rate limits, were added in milestone 2 and are not in the diagram. User also has a display username, which keeps the capitals the person typed.
 
 **Ship-from address:** stored as street, unit, city, state and ZIP. It is private to the store’s owner.
 
-**Added when needed:** milestone 2 created User and Store without the fields later milestones use, such as interests, shipping address, logo, theme and Stripe account ID. Milestone 3 created Listing, Photo and Measurement without the hold and featured fields. Milestone 4 added the theme and the featured position. The logo is a fast follow.
+**Added when needed:** milestone 2 created User and Store without the fields later milestones use, such as interests, shipping address, logo, theme and Stripe account ID. Milestone 3 created Listing, Photo and Measurement without the hold and featured fields. Milestone 4 added the theme and the featured position. Milestone 5 added the hold fields, HoldCooldown, Checkout and Order. The order’s shipping dates, tracking, transfer and problem fields come with milestones 6 and 7. The logo is a fast follow.
 
 **Theme:** one small JSON value. A preset is saved as the names of the preset, palette and font, so improving a palette updates every store that uses it. Your own style is saved as a primary color, an optional accent and a font. The app checks it before saving and after reading. It is empty until the seller picks a style.
 
@@ -48,6 +49,12 @@ Crow’s foot notation: two bars mean exactly one, a circle and bar mean zero or
 **Listing status:** draft, published, reserved, sold, removed. A draft may have gaps. The database refuses a published listing without its name, category, era, condition, price and weight.
 
 **Search:** each listing has a search column that Postgres fills in from its name, description, category, era, size, brand and materials.
+
+**Checkout (added in milestone 5):** one try at buying an item, made when a hold starts. It fixes the price, so nothing the browser sends can change it. Its status is open, closed, paid, refund due or refunded. When it closes unpaid, its email and address are erased. When it is paid, they move to the order. It is not in the diagram. A listing has many checkouts, and a paid checkout and its order share a payment ID.
+
+**Holds:** a hold is running while a listing is reserved and `reserved_until` is in the future. Nothing runs when it ends, so every query reads an ended hold as published.
+
+**No second order:** the payment ID is unique, and a listing can have only one order that is not refunded. The database enforces both.
 
 **Order status:** paid, shipped, delivered, released. A problem branches to under review, then released or refunded. A missed ship date ends in refunded.
 

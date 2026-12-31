@@ -80,6 +80,18 @@ Themes come early, at milestone 4, so you have something worth showing before pa
 - Milestone 5: show guests their order link on the confirmation page, as well as emailing it.
 - Milestone 9: “Try the demo” signs visitors in to a sample store with items in it. Visitors share that account, so limit its uploads and reset its data regularly. Going over Vercel Blob’s free limits locks it for 30 days.
 
+### Milestone 5: how payments are set up
+
+**One Stripe sandbox:** Stripe gives this account one sandbox, so local work, previews and the live site all use the same test keys. Each still has its own checkouts in its own database (local work and previews share `dev`).
+
+- **Notices:** the only webhook points at the live site. It therefore also gets `checkout.session.completed` and `refund.failed` for checkouts made locally or on a preview. It looks for the session or refund in its own database. If it is not there, it answers 200 and does nothing: no refund and no order. A test covers this.
+- **Local work and previews** get no notices. The confirmation page asks Stripe for the result instead, so orders still work there. The daily job runs only on the live site.
+- **Test keys only:** the build stops if it finds a live key.
+
+**After a hold ends:** the Stripe session is expired, so an old page cannot pay. If a payment still gets through and the item is gone, it is refunded. A failed refund is recorded and retried.
+
+**Settings:** `STRIPE_SECRET_KEY` and `STRIPE_PUBLISHABLE_KEY` everywhere, plus `STRIPE_WEBHOOK_SECRET` and `CRON_SECRET` in Production only.
+
 ## Rules for every milestone
 
 These go in `CLAUDE.md`.
@@ -107,6 +119,7 @@ These go in `CLAUDE.md`.
 - Milestone 2 added screens that were not drawn: check your email after sign-up, confirmation link expired, sign in after confirming, the seller’s store page and edit store details.
 - Milestone 3 added screens that were not drawn: the filter panel, listing preview, the seller’s drafts and the “Are you sure?” step.
 - Milestone 4 left out the store logo, which is now a fast follow. The Follow button and ratings on the store drawings come with milestone 8.
+- Milestone 5 added screens that were not drawn: the wait before holding again, too many holds, your own item, refunds, a payment still being confirmed, and a wrong order link.
 - Milestone 4 added screens that were not drawn: featuring items from the seller’s list, and a plain black and white store for sellers who have not picked a style.
 - The page not found screen was not drawn. Milestone 1 added a simple one.
 
