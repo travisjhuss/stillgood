@@ -23,7 +23,7 @@ A starting prompt for any milestone:
 - **Store presets:** Western, Desert, Y2K, Goth and Grunge, plus the seller’s own colors and a font from a set list.
 - **Payments:** Stripe test mode only.
 
-**Fast follows:** 70s, 80s, 90s and Sweetheart presets.
+**Fast follows:** 70s, 80s, 90s and Sweetheart presets, and store logos (upload one or choose one).
 
 **Not in version 1:** offers, returns for fit or change of mind, cross-listing, font uploads.
 
@@ -106,6 +106,8 @@ These go in `CLAUDE.md`.
 - Milestone 2 added the phone menu. Its Help link leads to “page not found” until milestone 7. The desktop header has no Help link yet.
 - Milestone 2 added screens that were not drawn: check your email after sign-up, confirmation link expired, sign in after confirming, the seller’s store page and edit store details.
 - Milestone 3 added screens that were not drawn: the filter panel, listing preview, the seller’s drafts and the “Are you sure?” step.
+- Milestone 4 left out the store logo, which is now a fast follow. The Follow button and ratings on the store drawings come with milestone 8.
+- Milestone 4 added screens that were not drawn: featuring items from the seller’s list, and a plain black and white store for sellers who have not picked a style.
 - The page not found screen was not drawn. Milestone 1 added a simple one.
 
 **Still open**

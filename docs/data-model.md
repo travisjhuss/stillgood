@@ -39,7 +39,11 @@ Crow’s foot notation: two bars mean exactly one, a circle and bar mean zero or
 
 **Ship-from address:** stored as street, unit, city, state and ZIP. It is private to the store’s owner.
 
-**Added when needed:** milestone 2 created User and Store without the fields later milestones use, such as interests, shipping address, logo, theme and Stripe account ID. Milestone 3 created Listing, Photo and Measurement without the hold and featured fields.
+**Added when needed:** milestone 2 created User and Store without the fields later milestones use, such as interests, shipping address, logo, theme and Stripe account ID. Milestone 3 created Listing, Photo and Measurement without the hold and featured fields. Milestone 4 added the theme and the featured position. The logo is a fast follow.
+
+**Theme:** one small JSON value. A preset is saved as the names of the preset, palette and font, so improving a palette updates every store that uses it. Your own style is saved as a primary color, an optional accent and a font. The app checks it before saving and after reading. It is empty until the seller picks a style.
+
+**Featured position:** the database allows 1 to 3, once each per store, and only on a published or reserved listing. Selling an item (milestone 5) must clear it.
 
 **Listing status:** draft, published, reserved, sold, removed. A draft may have gaps. The database refuses a published listing without its name, category, era, condition, price and weight.
 
