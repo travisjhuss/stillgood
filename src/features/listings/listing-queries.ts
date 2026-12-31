@@ -1,16 +1,21 @@
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, ne } from "drizzle-orm";
 import { db } from "@/db/client";
 import { listings, photos, stores } from "@/db/schema";
+import { currentStatus } from "./listing-availability";
 import { isEditable, isListingId } from "./own-listing";
 import { FRONT_POSITION } from "./photo-slots";
 
 // For a listing's owner only. What everyone may see is in shop-queries.ts.
 
-/** Returns the owner's draft or published listing with everything in it, or undefined. */
+/**
+ * Returns the owner's draft or published listing with everything in it, or undefined.
+ * An item on hold or sold cannot be edited, so it is not returned.
+ */
 export async function findOwnListing(ownerId: string, listingId: string) {
   if (!isListingId(listingId)) return undefined;
   const listing = await db.query.listings.findFirst({
-    columns: { search: false },
+    columns: { search: false, reservedBy: false },
+    extras: { currentStatus: currentStatus.as("current_status") },
     where: and(
       eq(listings.id, listingId),
       inArray(
@@ -24,15 +29,17 @@ export async function findOwnListing(ownerId: string, listingId: string) {
       store: { columns: { name: true, slug: true } },
     },
   });
-  return listing && isEditable(listing.status) ? listing : undefined;
+  return listing && isEditable(listing.currentStatus)
+    ? { ...listing, status: listing.currentStatus }
+    : undefined;
 }
 
-/** Lists the owner's drafts and published items for their store page, last changed first. */
+/** Lists everything the owner has not removed, for their store page, last changed first. */
 export function listOwnListings(ownerId: string) {
   return db
     .select({
       id: listings.id,
-      status: listings.status,
+      status: currentStatus,
       name: listings.name,
       priceCents: listings.priceCents,
       featuredPosition: listings.featuredPosition,
@@ -44,7 +51,7 @@ export function listOwnListings(ownerId: string) {
       photos,
       and(eq(photos.listingId, listings.id), eq(photos.position, FRONT_POSITION)),
     )
-    .where(and(eq(stores.ownerId, ownerId), inArray(listings.status, ["draft", "published"])))
+    .where(and(eq(stores.ownerId, ownerId), ne(listings.status, "removed")))
     .orderBy(desc(listings.updatedAt));
 }
 

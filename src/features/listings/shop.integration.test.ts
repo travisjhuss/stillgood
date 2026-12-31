@@ -1,7 +1,8 @@
 import { eq } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { db, pool } from "@/db/client";
-import { listingStatus, photos, users } from "@/db/schema";
+import { listingStatus, photos } from "@/db/schema";
+import { emptyDatabase } from "@/db/testing/empty-database";
 import { readShopParams, toShopFilters } from "./shop-filters";
 import {
   ITEMS_PER_PAGE,
@@ -13,10 +14,12 @@ import {
 } from "./shop-queries";
 import { addTestItem, addTestStore } from "./testing/published-items";
 
-const NOT_PUBLIC = listingStatus.enumValues.filter((status) => status !== "published");
+const NOT_FOR_SALE = listingStatus.enumValues.filter((status) => status !== "published");
+/** Buyers can open these from a link, to read why they cannot buy the item. */
+const WITH_PAGE = { reserved: "held", sold: "sold" } as Partial<Record<string, string>>;
 
 beforeEach(async () => {
-  await db.delete(users); // Takes every store and listing with it.
+  await emptyDatabase();
 });
 afterAll(() => pool.end());
 
@@ -27,11 +30,12 @@ async function findNames(address: Record<string, string>) {
 }
 
 describe("who can see what", () => {
-  it.each(NOT_PUBLIC)("never shows a %s listing anywhere", async (status) => {
+  it.each(NOT_FOR_SALE)("never lists a %s item for sale", async (status) => {
     const store = await addTestStore("Hidden Store");
     const listing = await addTestItem(store.id, { status, name: "Secret coat" });
 
-    expect(await findPublicItem(listing.id)).toBeNull();
+    const found = await findPublicItem(listing.id);
+    expect(found?.availability).toBe(WITH_PAGE[status]);
     expect(await findNames({})).toEqual([]);
     expect(await findNames({ q: "secret" })).toEqual([]);
     expect((await listStoreItems(store.id, 1)).items).toEqual([]);
@@ -43,7 +47,10 @@ describe("who can see what", () => {
     const store = await addTestStore("Open Store");
     const { id } = await addTestItem(store.id, { name: "Coat" });
     const item = await findPublicItem(id);
-    expect(item).toMatchObject({ name: "Coat", store: { name: "Open Store", slug: store.slug } });
+    expect(item).toMatchObject({
+      availability: "for-sale",
+      item: { name: "Coat", store: { name: "Open Store", slug: store.slug } },
+    });
     expect(JSON.stringify(item)).not.toContain("100 Example Street");
     expect(JSON.stringify(item)).not.toContain(store.ownerId + "@");
   });
@@ -52,9 +59,9 @@ describe("who can see what", () => {
     const store = await addTestStore("Open Store");
     const { id } = await addTestItem(store.id);
     await db.insert(photos).values({ listingId: id, position: 3, type: "tag", imageUrl: "/x.jpg" });
-    expect((await findPublicItem(id))?.photos).toHaveLength(1);
+    expect((await findPublicItem(id))?.item.photos).toHaveLength(1);
     await db.update(photos).set({ description: "Union tag" }).where(eq(photos.position, 3));
-    expect((await findPublicItem(id))?.photos).toHaveLength(2);
+    expect((await findPublicItem(id))?.item.photos).toHaveLength(2);
   });
 
   it("treats a made-up item address as not found", async () => {

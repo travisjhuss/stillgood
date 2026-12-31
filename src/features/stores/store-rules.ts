@@ -1,23 +1,14 @@
 import { z } from "zod";
+import { addressLine, usAddressShape } from "@/features/shipping/us-address";
 import { createStoreSlug } from "./store-slug";
-import { US_STATES } from "./us-states";
 
 const NAME_MIN_LENGTH = 2;
 const NAME_MAX_LENGTH = 50;
 const BIO_MAX_LENGTH = 300;
-const ADDRESS_MAX_LENGTH = 100;
 const TAGS_MAX_COUNT = 5;
 const TAG_MAX_LENGTH = 20;
-const ZIP_PATTERN = /^\d{5}(-\d{4})?$/;
 
 const NAME_MESSAGE = `Use ${NAME_MIN_LENGTH} to ${NAME_MAX_LENGTH} characters for the store name.`;
-
-const addressLine = (missingMessage: string) =>
-  z
-    .string()
-    .trim()
-    .min(1, missingMessage)
-    .max(ADDRESS_MAX_LENGTH, `Use at most ${ADDRESS_MAX_LENGTH} characters.`);
 
 /** Splits "Western, 70s, western" into ["western", "70s"]. */
 function splitTags(tags: string): string[] {
@@ -50,13 +41,7 @@ export const storeDetailsSchema = z.object({
       `Keep each style tag to ${TAG_MAX_LENGTH} characters.`,
     ),
   street: addressLine("Enter the street address you ship from."),
-  unit: z
-    .string()
-    .trim()
-    .max(ADDRESS_MAX_LENGTH, `Use at most ${ADDRESS_MAX_LENGTH} characters.`),
-  city: addressLine("Enter a city."),
-  state: z.string().refine((code) => Object.hasOwn(US_STATES, code), "Choose a state."),
-  zip: z.string().trim().regex(ZIP_PATTERN, "Enter a 5 digit ZIP code."),
+  ...usAddressShape,
 });
 
 /** Store details that have passed every check. */

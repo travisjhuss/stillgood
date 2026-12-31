@@ -19,6 +19,12 @@ export function toPriceText(cents: number): string {
   return rest === 0 ? String(dollars) : `${dollars}.${String(rest).padStart(2, "0")}`;
 }
 
+/** Shows cents as a price that always has two decimals, such as "$85.00", for totals. */
+export function formatExactPrice(cents: number): string {
+  const price = formatPrice(cents);
+  return price.includes(".") ? price : `${price}.00`;
+}
+
 /** Shows cents as a price, such as "$85" or "$1,250.50". */
 export function formatPrice(cents: number): string {
   const [dollars = "", rest] = toPriceText(cents).split(".");

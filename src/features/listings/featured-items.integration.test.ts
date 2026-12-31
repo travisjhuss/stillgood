@@ -1,7 +1,8 @@
 import { eq } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { db, pool } from "@/db/client";
-import { listings, users } from "@/db/schema";
+import { listings } from "@/db/schema";
+import { emptyDatabase } from "@/db/testing/empty-database";
 import { featureListing, unfeatureListing } from "./feature-listing";
 import { setFeaturedAction } from "./listing-actions";
 import { listOwnListings } from "./listing-queries";
@@ -23,7 +24,7 @@ vi.mock("next/navigation", () => ({
 
 beforeEach(async () => {
   visitor.id = null;
-  await db.delete(users); // Takes every store and listing with it.
+  await emptyDatabase();
 });
 afterAll(() => pool.end());
 
@@ -39,7 +40,14 @@ async function addStoreWithItems(...names: string[]) {
 const readFeatured = async (storeId: string) =>
   (await listFeaturedItems(storeId)).map(({ name }) => name);
 const setStatus = (id: string, status: "reserved" | "sold") =>
-  db.update(listings).set({ status }).where(eq(listings.id, id));
+  db
+    .update(listings)
+    .set(
+      status === "reserved"
+        ? { status, reservedBy: "a buyer", reservedUntil: new Date(Date.now() + 60_000) }
+        : { status },
+    )
+    .where(eq(listings.id, id));
 
 describe("featuring items", () => {
   it("shows them in the order they were added, and not again below", async () => {

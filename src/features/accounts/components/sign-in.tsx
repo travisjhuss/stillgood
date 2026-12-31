@@ -20,8 +20,8 @@ type SignInState = {
   needsConfirmation?: boolean;
 };
 
-/** Signs in, or returns what to show next. */
-async function submitSignIn(_previous: SignInState, form: FormData): Promise<SignInState> {
+/** Signs in and opens the page to return to, or returns what to show next. */
+async function submitSignIn(returnPath: string, form: FormData): Promise<SignInState> {
   const email = String(form.get("email"));
   const details = signInSchema.safeParse(Object.fromEntries(form));
   if (!details.success) return { email, errors: listFieldErrors(details.error) };
@@ -33,13 +33,22 @@ async function submitSignIn(_previous: SignInState, form: FormData): Promise<Sig
   if (error) return { email, problem: describeAuthProblem(error) };
 
   // A full page load, so the header and every page notice the new session.
-  window.location.assign(ACCOUNT_PATHS.afterSignIn);
+  window.location.assign(returnPath);
   return { email };
 }
 
+type SignInProps = {
+  heading: ReactNode;
+  /** The page to open afterward. Pass only what readReturnPath allows. */
+  returnPath: string;
+};
+
 /** The sign-in form. Shows the heading passed in unless the email still needs confirming. */
-export function SignIn({ heading }: { heading: ReactNode }) {
-  const [state, formAction] = useActionState(submitSignIn, { email: "" });
+export function SignIn({ heading, returnPath }: SignInProps) {
+  const [state, formAction] = useActionState(
+    (_previous: SignInState, form: FormData) => submitSignIn(returnPath, form),
+    { email: "" },
+  );
   if (state.needsConfirmation) return <ConfirmationSent email={state.email} />;
 
   const errors = state.errors ?? [];

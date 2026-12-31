@@ -10,6 +10,10 @@ process.env.DATABASE_URL = readTestDatabaseUrl();
 const PORT = 3100;
 const APP_URL = `http://localhost:${PORT}`;
 const isCI = Boolean(process.env.CI);
+// `pnpm test:stripe` pays in the real Stripe sandbox with the keys in .env.local. Everything
+// else runs without keys, so CI needs no secrets.
+const usesStripe = process.env.TEST_WITH_STRIPE === "true";
+const REAL_STRIPE_TESTS = "**/stripe-sandbox.spec.ts";
 
 // The two widths CLAUDE.md asks every page to be checked at.
 const PHONE = { width: 320, height: 640 };
@@ -17,6 +21,8 @@ const DESKTOP = { width: 1280, height: 800 };
 
 export default defineConfig({
   testDir: "./e2e",
+  testMatch: usesStripe ? REAL_STRIPE_TESTS : undefined,
+  testIgnore: usesStripe ? undefined : REAL_STRIPE_TESTS,
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
@@ -43,6 +49,10 @@ export default defineConfig({
       RESEND_API_KEY: "",
       BLOB_READ_WRITE_TOKEN: "",
       BLOB_STORE_ID: "",
+      STRIPE_SECRET_KEY: (usesStripe && process.env.STRIPE_SECRET_KEY) || "",
+      STRIPE_PUBLISHABLE_KEY: (usesStripe && process.env.STRIPE_PUBLISHABLE_KEY) || "",
+      STRIPE_WEBHOOK_SECRET: "",
+      CRON_SECRET: "",
       TEST_PAYOUTS_CONNECTED: "true",
     },
   },

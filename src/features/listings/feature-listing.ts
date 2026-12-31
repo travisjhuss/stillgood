@@ -2,6 +2,7 @@ import { and, asc, eq, isNotNull, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { listings, stores } from "@/db/schema";
 import { FEATURED_MAX } from "./featured-limit";
+import { isForSale } from "./listing-availability";
 import { isListingId, type Transaction } from "./own-listing";
 
 /** "full" means the store already features as many items as it can. */
@@ -20,7 +21,7 @@ export function featureListing(ownerId: string, listingId: string): Promise<Feat
         and(
           eq(listings.id, listingId),
           eq(listings.storeId, storeId),
-          eq(listings.status, "published"),
+          isForSale,
         ),
       )
       // Held until the end, so it cannot be removed halfway through.

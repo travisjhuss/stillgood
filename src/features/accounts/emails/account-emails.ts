@@ -1,11 +1,5 @@
+import { buildEmail } from "@/lib/email/build-email";
 import type { Email } from "@/lib/email/send-email";
-
-type EmailContent = {
-  subject: string;
-  paragraphs: string[];
-  link: { label: string; url: string };
-  footer: string;
-};
 
 /** How long the links in these emails work. The messages below say "1 hour". */
 export const LINK_LIFETIME_SECONDS = 60 * 60;
@@ -41,21 +35,4 @@ export function existingAccountEmail(to: string, signInUrl: string): Email {
     link: { label: "Sign in", url: signInUrl },
     footer: "If this was not you, ignore this email. Your account has not changed.",
   });
-}
-
-/** Writes the same message as plain text and as simple HTML. */
-function buildEmail(to: string, { subject, paragraphs, link, footer }: EmailContent): Email {
-  const text = [...paragraphs, `${link.label}: ${link.url}`, footer].join("\n\n");
-  const html = [
-    '<div lang="en" style="font-family:sans-serif;font-size:16px;line-height:1.5;color:#111111">',
-    ...paragraphs.map((paragraph) => `<p>${paragraph}</p>`),
-    `<p><a href="${escapeAttribute(link.url)}" style="color:#111111">${link.label}</a></p>`,
-    `<p>${footer}</p>`,
-    "</div>",
-  ].join("");
-  return { to, subject, text, html };
-}
-
-function escapeAttribute(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 }

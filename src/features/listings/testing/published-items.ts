@@ -35,6 +35,9 @@ export async function addTestStore(name: string, changes: Partial<StoreColumns> 
   return store;
 }
 
+/** A hold by someone else, because the database refuses a reserved item without one. */
+const createHold = () => ({ reservedBy: "another buyer", reservedUntil: new Date(Date.now() + 600_000) });
+
 /** Adds an item with a front photo straight to the test database. It is published unless changed. */
 export async function addTestItem(
   storeId: string,
@@ -55,6 +58,7 @@ export async function addTestItem(
       priceCents: 5000,
       packageWeightOz: 16,
       publishedAt: new Date(),
+      ...(changes.status === "reserved" ? createHold() : {}),
       ...changes,
     })
     .returning();

@@ -87,7 +87,7 @@ test("a seller publishes an item, a visitor finds it, and the seller removes it"
   await expect(visitor).toHaveURL(itemPath);
   await expect(visitor).toHaveTitle(`${itemName} | Stillgood`);
   await expect(visitor.getByText("$85")).toBeVisible();
-  await expect(visitor.getByText("Checkout is coming soon.")).toBeVisible();
+  await expect(visitor.getByRole("button", { name: "Buy now" })).toBeVisible();
   await expectGoodPage(visitor);
 
   // The photo is large, and the buttons switch between photos.

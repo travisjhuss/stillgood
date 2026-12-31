@@ -78,9 +78,11 @@ Proposed handling for version 1:
 
 | Case | Handling |
 | --- | --- |
-| Two buyers check out at once | Reserve the item for the first for 10 minutes. Warn at 2 minutes left and allow one 10-minute extension. Leaving checkout does not restart the clock. After a hold runs out, that buyer waits 30 minutes to hold the same item again |
+| Two buyers check out at once | Reserve the item for the first for 10 minutes. Warn at 2 minutes left and allow one 10-minute extension. Leaving checkout does not restart the clock. After a hold runs out, that buyer waits 30 minutes to hold the same item again. The wait follows the browser and the email |
+| One buyer holds many items | Each buyer can hold three items at once |
+| A seller buys their own item | Refused while they are signed in |
 | Payment fails | Item stays listed |
-| Payment finishes after the hold ran out | Complete the order if the item is still free. Refund in full automatically if someone else holds or bought it |
+| Payment finishes after the hold ran out | Complete the order if the item is still free. Refund in full automatically if someone else holds or bought it. A refund that fails is recorded and tried again until it works |
 | Seller does not ship in time | Cancel and refund |
 | Buyer reports a problem | Hold the payout and review by hand |
 | Tracking never shows delivery | Review by hand |
@@ -88,7 +90,18 @@ Proposed handling for version 1:
 
 ## Version 1 rules
 
-- The buyer pays shipping, shown clearly before checkout.
+- The buyer pays shipping, shown clearly before paying. It is a flat price by package weight, anywhere in the US:
+
+  | Up to | Price |
+  | --- | --- |
+  | 1 lb | $9.50 |
+  | 2 lb | $11.00 |
+  | 5 lb | $15.00 |
+  | 10 lb | $18.00 |
+  | 20 lb | $27.00 |
+
+- Packages over 20 lb cannot be listed.
+- An address and email from a checkout that is never paid are deleted once the hold is over, within about a day at most.
 - No returns for fit or change of mind. An item that is not as described, or never arrives, can be refunded after review.
 - Travis, as admin, decides problem reports within 3 days.
 - The platform fee is 0%. The setting is built so it can change later.

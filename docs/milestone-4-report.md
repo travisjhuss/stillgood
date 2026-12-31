@@ -105,23 +105,23 @@ How to read "Who": Travis's request already named the five presets, a primary an
 
 ## Current state
 
-**Milestone 4 has met its goal in tests:** "all five presets and custom colors work with readable text, and featured items show at the top of the store". It is not merged or live yet.
+**Milestone 4 has met its goal in tests:** "all five presets and custom colors work with readable text, and featured items show at the top of the store". It is merged (pull request 7) and live.
 
 **Done**
 - Five presets with three palettes and three fonts each, and your own colors with 12 fonts.
 - The "Style your store" page with a live preview, as step 3 of opening a store.
 - Store pages in the seller's style, with up to three featured items at the top.
-- The new columns are on Neon's `dev` branch. Production gets them when the pull request is merged.
+- The new columns are on Neon's `dev` branch and in production.
 
 **Checked**
 - Lint, type check and build pass.
 - 231 unit and database tests pass. They cover the contrast of every palette and 4,096 custom colors, who can style a store or feature its items, and the three-item limit.
 - 125 browser tests pass, across 320px and 1280px. Every palette and font has an axe scan. 11 are skipped because they apply to only one screen size.
 - Travis tried the Vercel preview and said everything works. The new desktop featured layout came after that.
+- After the merge, Travis saved a style and featured an item on the live site, and it worked.
 - Claude Code compared screenshots of each preset with the wireframes by eye, on phone and desktop, and looked at long names at 320px, 768px and 1024px.
 
 **Not checked**
-- The live site, until the pull request is merged.
 - Real photos in the arched frames, and a swipe on a real phone. Tests swipe with a mouse.
 - No screen reader pass, and no browser other than Chromium.
 
