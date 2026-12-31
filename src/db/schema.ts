@@ -189,6 +189,15 @@ export const listings = pgTable(
     priceCents: integer("price_cents"),
     packageWeightOz: integer("package_weight_oz"),
     publishedAt: moment("published_at"),
+    /**
+     * When the current hold ends. Nothing runs at that moment, so a reserved item whose time
+     * has passed counts as published. Use the conditions in listing-availability.ts.
+     */
+    reservedUntil: moment("reserved_until"),
+    /** The browser key of the buyer holding it. Private: whoever has it can pay for the item. */
+    reservedBy: text("reserved_by"),
+    /** Whether this hold has used its one extension. */
+    holdExtended: boolean("hold_extended").notNull().default(false),
     /** The item's place among the store's featured items, from 1. Empty if not featured. */
     featuredPosition: integer("featured_position"),
     createdAt: createdAt(),
@@ -210,6 +219,12 @@ export const listings = pgTable(
       table.featuredPosition,
     ),
     index("listings_search_idx").using("gin", table.search),
+    index("listings_reserved_by_idx").on(table.reservedBy),
+    // A hold always has an owner and an end, and nothing is left of it afterward.
+    check(
+      "listings_hold_check",
+      sql`(${table.status} = 'reserved' and ${table.reservedUntil} is not null and ${table.reservedBy} is not null) or (${table.status} <> 'reserved' and ${table.reservedUntil} is null and ${table.reservedBy} is null and not ${table.holdExtended})`,
+    ),
     check("listings_price_check", sql`${table.priceCents} >= 100`),
     check("listings_weight_check", sql`${table.packageWeightOz} > 0`),
     // With the unique index above, this allows at most three featured items for each store.
@@ -260,6 +275,142 @@ export const measurements = pgTable(
     inches: numeric("inches", { precision: 5, scale: 2, mode: "number" }).notNull(),
   },
   (table) => [primaryKey({ columns: [table.listingId, table.name] })],
+);
+
+// Sales. A listing with money records cannot be deleted, so nothing about a payment is lost.
+const soldListingId = () =>
+  uuid("listing_id")
+    .notNull()
+    .references(() => listings.id, { onDelete: "restrict" });
+
+/** The account that bought it. Empty for guests. */
+const buyerId = () => text("buyer_id").references(() => users.id, { onDelete: "set null" });
+
+/** Where a checkout is. Only "paid" has an order. */
+export const checkoutStatus = pgEnum("checkout_status", [
+  /** Can still be paid. */
+  "open",
+  /** Ended without a payment. Stripe has confirmed that it can no longer be paid. */
+  "closed",
+  "paid",
+  /** Paid too late, and the money still has to go back. */
+  "refund_due",
+  "refunded",
+]);
+
+/**
+ * One try at buying an item, made with each hold. It fixes the price the buyer agreed to and
+ * keeps their details until the payment is settled. They are erased once there is no sale.
+ */
+export const checkouts = pgTable(
+  "checkouts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    listingId: soldListingId(),
+    /** The browser key of the buyer, as in the listing's reserved_by. */
+    visitorKey: text("visitor_key").notNull(),
+    buyerId: buyerId(),
+    status: checkoutStatus("status").notNull().default("open"),
+    itemPriceCents: integer("item_price_cents").notNull(),
+    shippingCents: integer("shipping_cents").notNull(),
+    // Empty until the buyer presses Pay, and erased when the order is made or there is no sale.
+    email: text("email"),
+    shipToName: text("ship_to_name"),
+    shipToStreet: text("ship_to_street"),
+    shipToUnit: text("ship_to_unit"),
+    shipToCity: text("ship_to_city"),
+    shipToState: text("ship_to_state"),
+    shipToZip: text("ship_to_zip"),
+    /** Stripe's id for the Checkout Session, once there is one. */
+    stripeSessionId: text("stripe_session_id").unique(),
+    /** Stripe's id for the payment, once there is one. */
+    paymentId: text("payment_id").unique(),
+    refundId: text("refund_id").unique(),
+    /** Counts tries, so each one has its own idempotency key. */
+    refundAttempts: integer("refund_attempts").notNull().default(0),
+    refundTriedAt: moment("refund_tried_at"),
+    /** Stripe's short code for why the last refund failed. Never a message about the buyer. */
+    refundError: text("refund_error"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    index("checkouts_listing_id_idx").on(table.listingId),
+    index("checkouts_status_idx").on(table.status),
+    check("checkouts_amounts_check", sql`${table.itemPriceCents} > 0 and ${table.shippingCents} >= 0`),
+    check(
+      "checkouts_refund_check",
+      sql`${table.status} not in ('refund_due', 'refunded') or ${table.paymentId} is not null`,
+    ),
+    check(
+      "checkouts_closed_details_check",
+      sql`${table.status} <> 'closed' or num_nonnulls(${table.email}, ${table.shipToName}, ${table.shipToStreet}, ${table.shipToUnit}, ${table.shipToCity}, ${table.shipToState}, ${table.shipToZip}) = 0`,
+    ),
+  ],
+);
+
+/** How long a buyer has to wait before they can hold the same item again. */
+export const holdCooldowns = pgTable(
+  "hold_cooldowns",
+  {
+    listingId: listingId(),
+    visitorKey: text("visitor_key").notNull(),
+    /** Lowercase. Empty until the buyer presses Pay or if they are not signed in. */
+    email: text("email"),
+    /** Set when the hold starts, so it counts even if nobody notices the hold end. */
+    waitUntil: moment("wait_until").notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.listingId, table.visitorKey] }),
+    index("hold_cooldowns_wait_until_idx").on(table.waitUntil),
+  ],
+);
+
+/** Where an order is. Milestones 6 and 7 use the ones after "paid". */
+export const orderStatus = pgEnum("order_status", [
+  "paid",
+  "shipped",
+  "delivered",
+  "under_review",
+  "released",
+  "refunded",
+]);
+
+/** A sale. It copies the price and address, so later edits cannot change it. */
+export const orders = pgTable(
+  "orders",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    listingId: soldListingId(),
+    buyerId: buyerId(),
+    buyerEmail: text("buyer_email").notNull(),
+    status: orderStatus("status").notNull().default("paid"),
+    itemPriceCents: integer("item_price_cents").notNull(),
+    shippingCents: integer("shipping_cents").notNull(),
+    feeCents: integer("fee_cents").notNull(),
+    shipToName: text("ship_to_name").notNull(),
+    shipToStreet: text("ship_to_street").notNull(),
+    shipToUnit: text("ship_to_unit"),
+    shipToCity: text("ship_to_city").notNull(),
+    shipToState: text("ship_to_state").notNull(),
+    shipToZip: text("ship_to_zip").notNull(),
+    /** Stripe's id for the payment. Unique, so one payment can never make two orders. */
+    paymentId: text("payment_id").notNull().unique(),
+    /** The secret end of the buyer's private order link. */
+    accessToken: text("access_token").notNull().unique(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    // Each item is one of a kind. It can be sold again only after a refund.
+    uniqueIndex("orders_listing_id_active_unique")
+      .on(table.listingId)
+      .where(sql`${table.status} <> 'refunded'`),
+    check(
+      "orders_amounts_check",
+      sql`${table.itemPriceCents} > 0 and ${table.shippingCents} >= 0 and ${table.feeCents} >= 0`,
+    ),
+  ],
 );
 
 // Relations change nothing in the database. They let one query load a listing with its parts.

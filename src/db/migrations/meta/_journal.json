@@ -29,6 +29,13 @@
       "when": 1798723262484,
       "tag": "0003_store_themes_and_featured_items",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798725723235,
+      "tag": "0004_checkout_and_orders",
+      "breakpoints": true
     }
   ]
 }
