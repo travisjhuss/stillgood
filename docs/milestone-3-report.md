@@ -99,24 +99,23 @@ How to read "Who": Travis's request already named Vercel Blob, shrinking photos,
 
 ## Current state
 
-**Milestone 3 has met its goal in tests:** "a seller publishes an item and a visitor can find it". It is not merged or live yet.
+**Milestone 3 has met its goal in tests:** "a seller publishes an item and a visitor can find it". It is merged and live.
 
 **Done**
 - List, preview, publish, edit and remove items, and save or delete drafts.
 - The shop, item pages, store pages and the list of stores.
-- Pull request 6 is open: https://github.com/travisjhuss/stillgood/pull/6
-- The new tables are on Neon's `dev` branch. Production gets them when the pull request is merged.
+- Pull request 6 is merged: https://github.com/travisjhuss/stillgood/pull/6
+- The new tables are on Neon's `dev` branch and in production.
 
 **Checked**
 - Lint, type check and build pass.
 - 154 unit and database tests pass. They cover the rules about money, publishing and permissions.
 - 78 browser tests pass, across 320px and 1280px, with axe scans. 10 are skipped because they apply to only one screen size.
 - A test file was saved to, read from and deleted from the preview photo store, from Travis's computer.
-- Travis published an item on the Vercel preview.
+- Travis published an item on the Vercel preview, and on the live site after the merge.
 - Claude Code compared phone and desktop screenshots with the wireframes by eye.
 
 **Not checked**
-- The live site, until the pull request is merged.
 - Real iPhone photos.
 - No screen reader pass, and no browser other than Chromium.
 
@@ -135,3 +134,5 @@ How to read "Who": Travis's request already named Vercel Blob, shrinking photos,
 - From the build plan: Stillgood's trademark is still unchecked, and a domain is on hold.
 
 **Next:** milestone 4, store themes.
+
+*Updated during milestone 4: the merge, production tables and live check.*
