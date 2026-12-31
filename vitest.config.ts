@@ -38,6 +38,10 @@ export default defineConfig({
       RESEND_API_KEY: "",
       BLOB_READ_WRITE_TOKEN: "",
       BLOB_STORE_ID: "",
+      STRIPE_SECRET_KEY: "",
+      STRIPE_PUBLISHABLE_KEY: "",
+      STRIPE_WEBHOOK_SECRET: "",
+      CRON_SECRET: "",
     },
   },
 });

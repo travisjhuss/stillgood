@@ -1,11 +1,16 @@
 import type { NextConfig } from "next";
 import { LOCAL_PHOTO_PATH } from "./src/lib/photo-storage/local-photo-folder";
 import { readPhotoStorageConfig } from "./src/lib/photo-storage/photo-storage-config";
+import { readJobSecret } from "./src/lib/scheduled-jobs/job-secret";
+import { readStripeConfig } from "./src/lib/stripe/stripe-config";
 
 const ONE_MONTH_SECONDS = 2_678_400;
 
 // Read here too, so a deploy without a photo store fails before it goes live.
 const photoStorage = readPhotoStorageConfig();
+// These stop the build too: with a live Stripe key, or without a setting the live site needs.
+readStripeConfig();
+readJobSecret();
 
 const nextConfig: NextConfig = {
   images: {
