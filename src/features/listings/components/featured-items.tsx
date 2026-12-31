@@ -40,7 +40,7 @@ export function FeaturedItems({ items }: { items: ItemCardData[] }) {
       </h2>
       <div
         {...swipe}
-        className="h-82 w-full max-w-102 touch-pan-y justify-self-center px-3 select-none [grid-area:photo] lg:h-110 lg:px-0"
+        className="h-82 w-full max-w-102 touch-pan-y justify-self-center px-3 select-none [grid-area:photo] md:h-110 lg:px-0"
       >
         <Link
           href={itemPath(item.id)}

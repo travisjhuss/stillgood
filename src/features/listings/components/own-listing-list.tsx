@@ -45,7 +45,7 @@ function OwnListingRow({ listing, index }: { listing: OwnListing; index: number 
           {isPublished ? "Published" : "Draft"}
           {isFeatured && " · Featured"}
         </p>
-        <div className="flex flex-wrap gap-x-6">
+        <div className="flex flex-wrap items-start gap-x-6">
           {isPublished && (
             <Link href={itemPath(id)} className={LINK_CLASSES}>
               View<span className="sr-only"> {name}</span>

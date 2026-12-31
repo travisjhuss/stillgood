@@ -40,6 +40,7 @@ export async function addTestItem(
   storeId: string,
   changes: Partial<ListingColumns> = {},
   inches: Record<string, number> = {},
+  photoUrl = `/local-photos/${randomUUID()}.jpg`,
 ) {
   const [listing] = await db
     .insert(listings)
@@ -65,7 +66,7 @@ export async function addTestItem(
       listingId: listing.id,
       position: slot.position,
       type: slot.type,
-      imageUrl: `/local-photos/${randomUUID()}.jpg`,
+      imageUrl: photoUrl,
       description: `Front of ${listing.name}`,
     });
   }
