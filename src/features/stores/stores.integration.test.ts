@@ -161,5 +161,6 @@ it("never includes the owner or the ship-from address in the public store", asyn
     slug: createStoreSlug(form.name),
     bio: form.bio,
     aestheticTags: ["western", "70s"],
+    theme: null,
   });
 });

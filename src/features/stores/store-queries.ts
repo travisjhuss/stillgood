@@ -15,7 +15,7 @@ export function findOwnStore(ownerId: string) {
  */
 export const findPublicStore = cache((slug: string) =>
   db.query.stores.findFirst({
-    columns: { id: true, name: true, slug: true, bio: true, aestheticTags: true },
+    columns: { id: true, name: true, slug: true, bio: true, aestheticTags: true, theme: true },
     where: eq(stores.slug, slug),
   }),
 );

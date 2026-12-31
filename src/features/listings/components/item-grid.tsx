@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { describeItem } from "../describe-item";
 import { itemPath } from "../listing-paths";
-import { ERAS, describeEra, isChoice } from "../listing-options";
 import { formatPrice } from "../price";
 import type { ItemCardData } from "../shop-queries";
 import { PhotoFrame, rotateFrameColor } from "./photo-frame";
@@ -42,9 +42,4 @@ export function ItemGrid({ items, headingLevel = 2 }: ItemGridProps) {
       ))}
     </ul>
   );
-}
-
-/** Joins the era and size, such as "1970s · M". */
-function describeItem({ era, size }: ItemCardData): string {
-  return [isChoice(ERAS, era) && describeEra(era), size].filter(Boolean).join(" · ");
 }

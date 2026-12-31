@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Jost } from "next/font/google";
 import type { ReactNode } from "react";
-import { SiteHeader } from "@/components/ui/site-header";
-import { getCurrentUser } from "@/features/accounts/current-user";
-import { signOut } from "@/features/accounts/sign-out-action";
 import "@/styles/globals.css";
 
 // Next.js downloads the font at build time and serves it from our own site.
@@ -15,16 +12,11 @@ export const metadata: Metadata = {
   description: "A vintage-only resale marketplace with themed seller stores.",
 };
 
-/** Wraps every page with the document shell, global styles and header. */
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  const user = await getCurrentUser();
-
+/** Wraps every page with the document shell and global styles. */
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={jost.variable}>
-      <body>
-        <SiteHeader signOutAction={user && signOut} />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

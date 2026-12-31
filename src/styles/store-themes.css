@@ -1,0 +1,152 @@
+/*
+ * Seller store themes. Each store sets the --store-* values on its .store-theme
+ * element (see store-theme-scope.tsx). The colors and fonts come from
+ * store-presets.ts. The bands and photo frames of each preset are drawn here, as in
+ * docs/wireframes/Theme.dc.html.
+ */
+
+/* Shared components read the marketplace tokens, so inside a store these point at its
+   own colors. That covers text, outlines and focus rings, and nothing outside changes. */
+.store-theme {
+  --color-paper: var(--store-page);
+  --color-ink: var(--store-text);
+  --color-muted: var(--store-text);
+  --font-sans: var(--store-body-font);
+}
+
+/* The header and the featured section, which swap to the header colors. */
+.store-header-colors {
+  --color-paper: var(--store-header);
+  --color-ink: var(--store-header-text);
+  --color-muted: var(--store-header-text);
+}
+
+/* The store's name and its featured item, in the font the seller picked. */
+@utility store-name-font {
+  font-family: var(--store-name-font);
+  font-weight: 400;
+}
+
+/* A decorative strip under the header. */
+.store-band {
+  height: 10px;
+  background: var(--store-accent);
+}
+
+/* The outline around each photo. */
+.store-frame {
+  border: 3px solid var(--store-accent);
+}
+
+/* Buttons and links that look like buttons. */
+.store-button {
+  border: 2px solid var(--color-ink);
+}
+
+[data-store-shape="western"] {
+  .store-band {
+    height: 12px;
+    background: repeating-linear-gradient(
+      135deg,
+      var(--store-accent) 0 8px,
+      var(--store-header-text) 8px 14px,
+      var(--store-header) 14px 22px
+    );
+  }
+
+  .store-frame {
+    border: 4px double var(--color-ink);
+  }
+}
+
+[data-store-shape="desert"] {
+  .store-band {
+    height: 26px;
+    background: radial-gradient(circle at 50% 100%, var(--store-accent) 0 20px, transparent 21px) 0
+      0 / 48px 26px;
+  }
+
+  .store-frame {
+    border: 2px solid var(--store-accent);
+    border-radius: 999px 999px 4px 4px;
+  }
+}
+
+[data-store-shape="y2k"] {
+  .store-band {
+    height: 16px;
+    background: radial-gradient(circle, var(--store-accent) 5px, transparent 6px) 0 0 / 20px 16px;
+  }
+
+  .store-frame {
+    border: 3px solid var(--color-ink);
+    border-radius: 28px;
+    box-shadow: 0 0 0 4px var(--store-header);
+  }
+
+  .store-button {
+    border-radius: 999px;
+  }
+}
+
+[data-store-shape="goth"] {
+  .store-band {
+    height: 14px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--store-accent) 0 2px,
+      transparent 2px 10px
+    );
+  }
+
+  .store-frame {
+    border: 1px solid var(--color-ink);
+    border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+    outline: 3px double var(--store-accent);
+    outline-offset: 3px;
+  }
+}
+
+[data-store-shape="grunge"] {
+  .store-band {
+    height: 18px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--store-accent) 53%, transparent) 0 12px,
+        transparent 12px 30px
+      ),
+      repeating-linear-gradient(0deg, var(--store-header) 0 6px, var(--store-accent) 6px 9px);
+  }
+
+  .store-frame {
+    border: 3px solid var(--color-ink);
+    transform: rotate(-1.5deg);
+  }
+}
+
+/* Where the parts of the featured section go. The same parts, in the same reading
+   order, are stacked on phones and set in columns on desktops. */
+.featured-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 1rem 1.75rem;
+  grid-template-areas:
+    "title title title"
+    "photo photo photo"
+    "name name name"
+    "price price price"
+    "previous count next";
+}
+
+/* Tailwind's lg size. The left column is wider, which sets the photo right of center. */
+@media (min-width: 64rem) {
+  .featured-items {
+    grid-template-columns:
+      minmax(0, 1.4fr) 3rem minmax(0, 25.5rem) 3rem minmax(0, 0.6fr);
+    grid-template-areas:
+      "title previous photo next price"
+      "name previous photo next more"
+      ". . count . .";
+  }
+}
