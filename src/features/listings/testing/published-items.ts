@@ -4,9 +4,10 @@ import { listings, measurements, photos, stores, users } from "@/db/schema";
 import { findPhotoSlot } from "../photo-slots";
 
 type ListingColumns = typeof listings.$inferInsert;
+type StoreColumns = typeof stores.$inferInsert;
 
 /** Adds a store straight to the test database, without going through sign-up. */
-export async function addTestStore(name: string) {
+export async function addTestStore(name: string, changes: Partial<StoreColumns> = {}) {
   const id = randomUUID();
   await db.insert(users).values({
     id,
@@ -27,6 +28,7 @@ export async function addTestStore(name: string) {
       shipFromCity: "Chicago",
       shipFromState: "IL",
       shipFromZip: "60601",
+      ...changes,
     })
     .returning();
   if (!store) throw new Error("The test store was not added.");
@@ -38,6 +40,7 @@ export async function addTestItem(
   storeId: string,
   changes: Partial<ListingColumns> = {},
   inches: Record<string, number> = {},
+  photoUrl = `/local-photos/${randomUUID()}.jpg`,
 ) {
   const [listing] = await db
     .insert(listings)
@@ -63,7 +66,7 @@ export async function addTestItem(
       listingId: listing.id,
       position: slot.position,
       type: slot.type,
-      imageUrl: `/local-photos/${randomUUID()}.jpg`,
+      imageUrl: photoUrl,
       description: `Front of ${listing.name}`,
     });
   }

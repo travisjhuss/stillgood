@@ -3,6 +3,9 @@ import { loadLocalEnv } from "./src/db/load-local-env";
 import { readTestDatabaseUrl } from "./src/db/testing/test-database-url";
 
 loadLocalEnv();
+// Some tests add stores and items straight to the database. This runs before they load,
+// so they can only ever reach the test database, never the one in .env.local.
+process.env.DATABASE_URL = readTestDatabaseUrl();
 
 const PORT = 3100;
 const APP_URL = `http://localhost:${PORT}`;

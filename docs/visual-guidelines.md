@@ -17,9 +17,11 @@ Art deco with a nod to Patrick Nagel’s flat 1980s poster style, chosen by Trav
 
 ## Marketplace and seller stores
 
-- **Sellers can change:** logo and bio, plus either an era preset (Western, 70s, 80s, 90s, Y2K, Goth, Desert, Grunge, Sweetheart; each with three palettes and three name fonts) or their own primary color, optional secondary color and a name font picked from a set list (no font uploads). Presets also change page color, header band and photo frames. Art deco and Nagel rules apply to the marketplace, not inside seller stores.
+- **Sellers can change:** bio (and later a logo), plus either an era preset (Western, 70s, 80s, 90s, Y2K, Goth, Desert, Grunge, Sweetheart; each with three palettes and three name fonts) or their own primary color, optional secondary color and a name font picked from a set list (no font uploads). Presets also change page color, header band and photo frames. Art deco and Nagel rules apply to the marketplace, not inside seller stores.
 - **Fixed for everyone:** page layout, listing details, buttons on item pages and the navigation.
-- **Blocked:** unreadable text. For custom colors the app picks black or white header text, and uses the seller’s colors behind or around content.
+- **Blocked:** unreadable text. For custom colors the app picks black or white header text, and uses the seller’s colors behind or around content. Accent colors are decoration only, because many are too faint for text.
+- **Featured item on desktops:** one short, wide photo slightly right of center, with the name and price close beside it, arrows over its edges and its foot hanging over the band, so the next items show without scrolling. This replaces the taller section in the `DeskStore` drawings.
+- **Header:** store pages have their own header with “Back to Stillgood” in the store’s style. Item pages keep the marketplace style.
 
 ## Featured store doorway
 

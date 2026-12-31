@@ -22,6 +22,13 @@
       "when": 1798656453536,
       "tag": "0002_listings",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798723262484,
+      "tag": "0003_store_themes_and_featured_items",
+      "breakpoints": true
     }
   ]
 }

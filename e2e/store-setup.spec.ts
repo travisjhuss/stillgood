@@ -37,6 +37,9 @@ test("a new seller confirms their email, creates a store and edits it", async ({
 
   await page.getByLabel("ZIP code").fill("60601");
   await page.getByRole("button", { name: "Create store" }).click();
+  await expect(page).toHaveURL("/sell/store/style");
+  await expectGoodPage(page);
+  await page.getByRole("link", { name: "Skip for now" }).click();
   await expect(page).toHaveURL("/sell");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(storeName);
   await expectGoodPage(page);
@@ -67,6 +70,7 @@ test("sends signed-out visitors to the right step", async ({ page }) => {
   for (const [path, destination] of [
     ["/sell", "/sell/account"],
     ["/sell/store", "/sign-in"],
+    ["/sell/store/style", "/sign-in"],
     ["/sell/store/edit", "/sign-in"],
   ] as const) {
     await page.goto(path);

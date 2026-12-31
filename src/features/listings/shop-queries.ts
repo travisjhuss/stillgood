@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, exists, gte, lte, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, exists, gte, isNotNull, isNull, lte, or, sql, type SQL } from "drizzle-orm";
 import { cache } from "react";
 import { db } from "@/db/client";
 import { listings, measurements, photos, stores } from "@/db/schema";
@@ -73,9 +73,20 @@ export function searchItems(filters: ShopFilters) {
   return listItems(condition, filters.sort, filters.page);
 }
 
-/** Lists a store's published items, newest first. */
+/** Lists a store's published items, newest first, without the featured ones shown above them. */
 export function listStoreItems(storeId: string, page: number) {
-  return listItems(eq(listings.storeId, storeId), "newest", page);
+  const condition = and(eq(listings.storeId, storeId), isNull(listings.featuredPosition));
+  return listItems(condition, "newest", page);
+}
+
+/** Lists a store's featured items in the seller's order. Sold and removed ones drop out. */
+export function listFeaturedItems(storeId: string): Promise<ItemCardData[]> {
+  return db
+    .select(CARD_COLUMNS)
+    .from(listings)
+    .innerJoin(photos, hasFrontPhoto)
+    .where(and(isPublished, eq(listings.storeId, storeId), isNotNull(listings.featuredPosition)))
+    .orderBy(asc(listings.featuredPosition));
 }
 
 /**

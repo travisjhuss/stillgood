@@ -108,8 +108,16 @@ test("a seller publishes an item, a visitor finds it, and the seller removes it"
   await expect(visitor.getByRole("link", { name: itemName })).toBeVisible();
   await expectGoodPage(visitor);
 
-  // Removing asks first, and keeping it is the choice with focus.
+  // The seller features it, and it moves to the top of the store.
   await page.goto("/sell");
+  await page.getByRole("button", { name: `Feature ${itemName}` }).click();
+  await expect(page.getByText("Published · Featured")).toBeVisible();
+  await expect(page.getByRole("button", { name: `Stop featuring ${itemName}` })).toBeFocused();
+  await expectGoodPage(page);
+  await visitor.reload();
+  await expect(visitor.getByRole("region", { name: "Featured" })).toContainText(itemName);
+
+  // Removing asks first, and keeping it is the choice with focus.
   await page.getByRole("button", { name: `Sold elsewhere, remove ${itemName}` }).click();
   await expect(page.getByRole("button", { name: "Keep it" })).toBeFocused();
   await expectGoodPage(page);

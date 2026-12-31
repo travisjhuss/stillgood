@@ -35,6 +35,7 @@ export function listOwnListings(ownerId: string) {
       status: listings.status,
       name: listings.name,
       priceCents: listings.priceCents,
+      featuredPosition: listings.featuredPosition,
       photoUrl: photos.imageUrl,
     })
     .from(listings)

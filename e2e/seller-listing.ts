@@ -19,6 +19,8 @@ export async function createSellerWithStore(page: Page, storeName: string) {
   await page.getByLabel("State").selectOption("Illinois");
   await page.getByLabel("ZIP code").fill("60601");
   await page.getByRole("button", { name: "Create store" }).click();
+  await expect(page).toHaveURL("/sell/store/style");
+  await page.getByRole("link", { name: "Skip for now" }).click();
   await expect(page).toHaveURL("/sell");
 }
 

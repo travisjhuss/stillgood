@@ -3,10 +3,11 @@ import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { db, pool } from "@/db/client";
 import { stores, users } from "@/db/schema";
 import { createSignedInAccount } from "@/features/accounts/testing/test-accounts";
-import { createStoreAction, updateStoreAction } from "./store-actions";
+import { createStoreAction, saveThemeAction, updateStoreAction } from "./store-actions";
 import { findPublicStore } from "./store-queries";
 import type { StoreFormValues } from "./store-rules";
 import { createStoreSlug } from "./store-slug";
+import { parseStoreTheme, type StoreTheme } from "./store-theme";
 import { VALID_STORE_FORM } from "./testing/test-stores";
 
 const request = vi.hoisted(() => ({ cookie: "" }));
@@ -60,7 +61,7 @@ describe("creating a store", () => {
   it("works for a signed-in seller", async () => {
     const seller = await signInAsNewSeller();
     const form = newStoreForm();
-    expect(await send(createStoreAction, form)).toBe("redirected to /sell");
+    expect(await send(createStoreAction, form)).toBe("redirected to /sell/store/style");
     expect(await findStoreNamed(form.name)).toMatchObject({
       ownerId: seller.id,
       slug: createStoreSlug(form.name),
@@ -151,6 +152,63 @@ describe("editing a store", () => {
   });
 });
 
+describe("styling a store", () => {
+  const GOTH: StoreTheme = { kind: "preset", preset: "goth", palette: "bone", font: "pirata-one" };
+  const OWN: StoreTheme = { kind: "own", primary: "#1f5c73", accent: null, font: "rye" };
+
+  /** Sends a style to the action. Returns its result, or the address it redirects to. */
+  async function sendTheme(theme: unknown) {
+    try {
+      return await saveThemeAction({}, theme);
+    } catch (error) {
+      return error instanceof Error ? error.message : error;
+    }
+  }
+
+  async function createStoreForNewSeller() {
+    const { cookie } = await signInAsNewSeller();
+    const { name } = newStoreForm();
+    await send(createStoreAction, newStoreForm({ name }));
+    return { name, cookie };
+  }
+
+  it("lets the owner pick a preset or their own colors", async () => {
+    const { name } = await createStoreForNewSeller();
+    for (const theme of [GOTH, OWN]) {
+      expect(await sendTheme(theme)).toEqual({ saved: true });
+      expect(parseStoreTheme((await findStoreNamed(name))?.theme)).toEqual(theme);
+    }
+  });
+
+  it("refuses a style that is not on offer, and keeps the old one", async () => {
+    const { name } = await createStoreForNewSeller();
+    await sendTheme(GOTH);
+    for (const theme of [undefined, "goth", { ...GOTH, font: "rye" }, { ...OWN, primary: "red" }]) {
+      expect(await sendTheme(theme)).toEqual({ error: expect.any(String) });
+    }
+    expect((await findStoreNamed(name))?.theme).toEqual(GOTH);
+  });
+
+  it("saves nothing but the style, whatever else is sent", async () => {
+    const { name } = await createStoreForNewSeller();
+    await sendTheme({ ...OWN, css: "body{display:none}" });
+    expect((await findStoreNamed(name))?.theme).toEqual(OWN);
+  });
+
+  it("never changes someone else's store", async () => {
+    const victim = await createStoreForNewSeller();
+    const before = await findStoreNamed(victim.name);
+
+    request.cookie = "";
+    expect(await sendTheme(GOTH)).toBe("redirected to /sign-in");
+    await signInAsNewSeller();
+    expect(await sendTheme({ ...GOTH, id: before?.id, ownerId: before?.ownerId })).toBe(
+      "redirected to /sell/store",
+    );
+    expect(await findStoreNamed(victim.name)).toEqual(before);
+  });
+});
+
 it("never includes the owner or the ship-from address in the public store", async () => {
   await signInAsNewSeller();
   const form = newStoreForm();
@@ -161,5 +219,6 @@ it("never includes the owner or the ship-from address in the public store", asyn
     slug: createStoreSlug(form.name),
     bio: form.bio,
     aestheticTags: ["western", "70s"],
+    theme: null,
   });
 });

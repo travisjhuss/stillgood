@@ -19,7 +19,7 @@ export default async function CreateStorePage() {
   return (
     <PageMain width="narrow">
       <PageTitle>Your store</PageTitle>
-      <p className="text-small text-muted">Step 2 of 2 · Details</p>
+      <p className="text-small text-muted">Step 2 of 3 · Details</p>
       <StoreForm />
     </PageMain>
   );

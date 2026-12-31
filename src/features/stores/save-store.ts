@@ -9,6 +9,7 @@ import {
 } from "@/db/schema";
 import type { StoreDetails } from "./store-rules";
 import { createStoreSlug } from "./store-slug";
+import type { StoreTheme } from "./store-theme";
 
 const UNIQUE_VIOLATION = "23505";
 
@@ -42,6 +43,16 @@ export async function updateStore(
       .returning({ id: stores.id });
     return saved.length > 0 ? "saved" : "no-store";
   });
+}
+
+/** Changes the look of the owner's own store. Returns false if they have no store. */
+export async function saveStoreTheme(ownerId: string, theme: StoreTheme): Promise<boolean> {
+  const saved = await db
+    .update(stores)
+    .set({ theme })
+    .where(eq(stores.ownerId, ownerId))
+    .returning({ id: stores.id });
+  return saved.length > 0;
 }
 
 function toColumns({ name, bio, tags, street, unit, city, state, zip }: StoreDetails) {

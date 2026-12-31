@@ -7,6 +7,8 @@ import { ACCOUNT_PATHS } from "@/features/accounts/account-paths";
 import { getCurrentUser } from "@/features/accounts/current-user";
 import { hasPayoutsConnected } from "@/features/payouts/payout-status";
 import { STORE_PATHS } from "@/features/stores/store-paths";
+import { featureListing, unfeatureListing } from "./feature-listing";
+import { FEATURED_MAX } from "./featured-limit";
 import { readListingForm, type ListingFormValues } from "./listing-form";
 import { editListingPath, itemPath, previewListingPath } from "./listing-paths";
 import { findOwnListing } from "./listing-queries";
@@ -79,6 +81,26 @@ export async function publishListingAction(listingId: string): Promise<void> {
   if (!result) notFound();
   // The preview sends incomplete drafts back to the form.
   redirect(result.outcome === "saved" ? itemPath(listingId) : previewListingPath(listingId));
+}
+
+export type FeatureState = { error?: string };
+
+/** Adds the signed-in person's item to their featured items, or takes it off. */
+export async function setFeaturedAction(
+  listingId: string,
+  shouldFeature: boolean,
+): Promise<FeatureState> {
+  const user = await requireUser();
+  const result = shouldFeature
+    ? await featureListing(user.id, listingId)
+    : await unfeatureListing(user.id, listingId);
+  // Also fixes a page that was out of date, such as one from a second tab.
+  revalidatePath(STORE_PATHS.home);
+
+  if (result === "full") {
+    return { error: `You can feature ${FEATURED_MAX} items. Stop featuring one first.` };
+  }
+  return result === "saved" ? {} : { error: "This item can no longer be featured." };
 }
 
 /** Removes the signed-in person's published item, or deletes their draft. */

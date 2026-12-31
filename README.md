@@ -3,10 +3,10 @@
 A vintage-only resale marketplace with themed seller stores. This is a portfolio
 project in progress, and Stripe runs in test mode only.
 
-**Status:** milestone 3, listing and browsing. A seller can sign up, create a store and
-publish items with photos. Visitors can search, filter and browse by store. The shared
-colors, type and components are shown at `/design`. See [the build plan](docs/build-plan.md)
-for what comes next.
+**Status:** milestone 4, store themes. A seller can sign up, create a store, style it with a
+preset or their own colors, publish items with photos and feature up to three of them.
+Visitors can search, filter and browse by store. The shared colors, type and components are
+shown at `/design`. See [the build plan](docs/build-plan.md) for what comes next.
 
 ## Run it locally
 

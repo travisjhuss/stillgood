@@ -6,6 +6,7 @@ import {
   customType,
   index,
   integer,
+  jsonb,
   numeric,
   pgEnum,
   pgTable,
@@ -129,6 +130,8 @@ export const stores = pgTable(
     slug: text("slug").notNull(),
     bio: text("bio").notNull(),
     aestheticTags: text("aesthetic_tags").array().notNull(),
+    /** The store's look, read with parseStoreTheme. Empty until the seller picks one. */
+    theme: jsonb("theme"),
     // Private. Only the owner's own pages and, later, shipping labels may read these.
     shipFromStreet: text("ship_from_street").notNull(),
     shipFromUnit: text("ship_from_unit"),
@@ -186,6 +189,8 @@ export const listings = pgTable(
     priceCents: integer("price_cents"),
     packageWeightOz: integer("package_weight_oz"),
     publishedAt: moment("published_at"),
+    /** The item's place among the store's featured items, from 1. Empty if not featured. */
+    featuredPosition: integer("featured_position"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
     /**
@@ -200,9 +205,20 @@ export const listings = pgTable(
   (table) => [
     index("listings_store_id_idx").on(table.storeId),
     index("listings_status_published_at_idx").on(table.status, table.publishedAt),
+    uniqueIndex("listings_store_id_featured_position_unique").on(
+      table.storeId,
+      table.featuredPosition,
+    ),
     index("listings_search_idx").using("gin", table.search),
     check("listings_price_check", sql`${table.priceCents} >= 100`),
     check("listings_weight_check", sql`${table.packageWeightOz} > 0`),
+    // With the unique index above, this allows at most three featured items for each store.
+    check("listings_featured_position_check", sql`${table.featuredPosition} between 1 and 3`),
+    // An item on hold keeps its place, in case the buyer does not finish.
+    check(
+      "listings_featured_status_check",
+      sql`${table.featuredPosition} is null or ${table.status} in ('published', 'reserved')`,
+    ),
     // A last line of defense: buyers never see an item without these, whatever the code does.
     check(
       "listings_complete_check",

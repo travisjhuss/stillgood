@@ -1,7 +1,8 @@
 /*
  * Marketplace design tokens. Tailwind turns each one into utility classes, such as
  * --color-ink into text-ink and bg-ink. Values come from docs/visual-guidelines.md
- * and the wireframes. Seller store themes get their own tokens in milestone 4.
+ * and the wireframes. Seller stores
+ * change some of them in store-themes.css.
  */
 @theme {
   /* Remove Tailwind's defaults so only Stillgood's own values can be used. */

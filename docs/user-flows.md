@@ -9,8 +9,8 @@ Version 1 flows for sellers and buyers, built from Travis’s notes. There are n
 1. Create an account with email, password and username, then verify the email. The email must be verified before the store is set up. A username cannot be changed in version 1.
 2. Name the store. The name and its web address must be unique. The address comes from the first name and stays the same if the name changes.
 3. Add a ship-from address in the US and, optionally, a bio and up to five aesthetic tags.
-4. Upload a logo or choose one, then pick an era preset or bring your own colors and font.
-5. Preview the store.
+4. Pick an era preset with its colors and font, or bring your own colors and font, next to a live preview. This can be skipped, and the store is plain black and white until then. Logos are a fast follow.
+5. View the store.
 6. Connect payouts through Stripe. Stripe collects bank details, so the app never stores them.
 
 Sellers can save drafts before payouts are connected, but cannot publish.
@@ -39,7 +39,7 @@ A tag photo is encouraged but optional.
 
 **Sold elsewhere:** the seller removes the listing, after an “Are you sure?” step because it cannot be put back until milestone 8.
 
-**Featured items:** the seller can feature up to three published items. They show one at a time at the top of the store, moved with arrows or a swipe, with no auto-play. A sold or removed item drops out. With one featured item there are no arrows or count, and with none the section is hidden.
+**Featured items:** the seller can feature up to three published items. They show one at a time at the top of the store, moved with arrows or a swipe, with no auto-play. Sellers add and remove them from their list of items, and new ones go last. A sold or removed item drops out. Featured items are not repeated further down the store. With one featured item there are no arrows or count, and with none the section is hidden.
 
 ## Buyer flow
 
