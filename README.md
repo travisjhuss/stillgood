@@ -45,6 +45,7 @@ Tests use their own Postgres database, because they delete every row in it.
 | `pnpm lint` and `pnpm typecheck` | Check code style and types |
 | `pnpm test` | Runs unit tests and database tests. Needs `TEST_DATABASE_URL` |
 | `pnpm build` then `pnpm test:e2e` | Runs browser and accessibility tests against the production build |
+| `pnpm build` then `pnpm test:stripe` | Pays with test cards in the real Stripe sandbox. Needs the Stripe test keys in `.env.local`, and never runs in CI |
 | `pnpm build:vercel` | Used by Vercel. Applies migrations first, for production only |
 | `pnpm db:generate` | Writes a migration from changes to the schema |
 | `pnpm db:migrate` | Applies migrations to the database in `DATABASE_URL` |
